@@ -50,3 +50,8 @@ Fonte: a do sistema do aparelho.
 - "Configurar preferências" abre as categorias (`details`), desmarcadas.
 - Campos do responsável aparecem quando a data indica menos de 18 anos.
 - Aceite obrigatório e marketing opcional em blocos separados.
+
+## Painel-dev (T005)
+- Indicadores compactos (2 colunas no celular, 4 no computador) e bloco assimétrico abaixo.
+- Tabela vira lista no celular; ações no menu de três pontos, com confirmação para suspender.
+- Integrações em acordeão.

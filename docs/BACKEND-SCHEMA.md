@@ -62,3 +62,15 @@ Toda tabela futura de loja: `tenant_id` → `stores.id`, com índice e chave est
 | `granted`, `policy_version`, `created_at` | a escolha, a versão do documento e a hora |
 
 Novos campos em `users`: `parental_consent_relationship` (`mae`, `pai`, `tutor`, `outro`) e `marketing_unsubscribe_token`.
+
+## `saas_plans` (T005)
+`name`, `description`, `price_monthly`, `billing_cycle_days` (30), `trial_days` (7), `max_products` (vazio = sem limite), `is_active`.
+
+## `platform_settings` (T005)
+`key` (única), `value_encrypted`, `is_secret`, `updated_by`. Chaves: `evolution_url`, `evolution_api_key`, `mp_public_key`, `mp_access_token`, `mp_client_id`, `mp_client_secret`, `n8n_webhook_url`.
+
+## `audit_logs` (T005)
+`user_id`, `action`, `store_id`, `details` (json), `ip`, `created_at`. Só acrescenta.
+
+## `stores` (T005)
+Novo status `overdue` (inadimplente) e campo `status_before_suspension`.

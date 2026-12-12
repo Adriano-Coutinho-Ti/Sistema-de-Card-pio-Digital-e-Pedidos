@@ -3,9 +3,11 @@
 namespace App\Providers;
 
 use App\Services\LgpdConsentService;
+use App\Support\PanelMenu;
 use App\Tenancy\CurrentStore;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Notifications\Messages\MailMessage;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -24,6 +26,8 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         // O link usa sempre APP_URL, nunca o endereço que veio na requisição.
+        View::composer('panel-dev.*', fn ($view) => $view->with('links', PanelMenu::dev()));
+
         ResetPassword::toMailUsing(function (object $user, string $token) {
             $url = rtrim(config('app.url'), '/').'/recuperar-senha/'.$token.'?email='.urlencode($user->getEmailForPasswordReset());
 

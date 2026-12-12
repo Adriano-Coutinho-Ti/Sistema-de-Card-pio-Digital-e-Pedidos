@@ -1,6 +1,10 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\PanelDev\DashboardController;
+use App\Http\Controllers\PanelDev\IntegrationSettingsController;
+use App\Http\Controllers\PanelDev\PlanController;
+use App\Http\Controllers\PanelDev\StoreManagementController;
 use App\Http\Controllers\PrivacyPreferenceController;
 use App\Support\PanelMenu;
 use App\Tenancy\CurrentStore;
@@ -58,7 +62,27 @@ Route::get('/descadastrar-marketing/{token}', [PrivacyPreferenceController::clas
 Route::view('/termos', 'legal.draft', ['title' => 'Termos de Uso']);
 Route::view('/privacidade', 'legal.draft', ['title' => 'Política de Privacidade']);
 
-Route::middleware('panel.dev')->get('/painel-dev', fn () => view('panel.dev'));
+// Painel da plataforma: todas as ações exigem login e o perfil painel-dev.
+Route::middleware(['auth', 'panel.dev'])->prefix('painel-dev')->name('panel-dev.')->group(function () {
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::get('/lojas', [StoreManagementController::class, 'index'])->name('stores.index');
+    Route::get('/lojas/{store}', [StoreManagementController::class, 'show'])->whereNumber('store')->name('stores.show');
+    Route::patch('/lojas/{store}/taxa', [StoreManagementController::class, 'updateFee'])->whereNumber('store')->name('stores.fee');
+    Route::patch('/lojas/{store}/status', [StoreManagementController::class, 'updateStatus'])->whereNumber('store')->name('stores.status');
+
+    Route::get('/planos', [PlanController::class, 'index'])->name('plans.index');
+    Route::get('/planos/novo', [PlanController::class, 'create'])->name('plans.create');
+    Route::post('/planos', [PlanController::class, 'store'])->name('plans.store');
+    Route::get('/planos/{plan}/editar', [PlanController::class, 'edit'])->whereNumber('plan')->name('plans.edit');
+    Route::patch('/planos/{plan}', [PlanController::class, 'update'])->whereNumber('plan')->name('plans.update');
+    Route::delete('/planos/{plan}', [PlanController::class, 'destroy'])->whereNumber('plan')->name('plans.destroy');
+
+    Route::get('/integracoes', [IntegrationSettingsController::class, 'edit'])->name('integrations.edit');
+    Route::post('/integracoes', [IntegrationSettingsController::class, 'update'])->name('integrations.update');
+    Route::post('/integracoes/testar', [IntegrationSettingsController::class, 'test'])
+        ->middleware('throttle:10,1,evolution-teste')->name('integrations.test');
+});
 
 // Área da loja. O menu muda por papel, mas quem decide o acesso é o middleware.
 Route::middleware('auth')->group(function () {

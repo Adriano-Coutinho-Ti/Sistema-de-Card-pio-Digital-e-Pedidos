@@ -96,3 +96,18 @@ Pendência para a CSP: o Alpine padrão exige `unsafe-eval`; ao ativar a políti
 - A imutabilidade é garantida pela aplicação, não pelo banco.
 - Contas criadas antes da T004 não têm registro em `consent_logs`.
 - Falta definir prazo de retenção dos registros e a tela para a pessoa consultar, exportar ou excluir os dados.
+
+## Painel da plataforma (T005)
+| Regra | Como está implementada |
+|---|---|
+| Só o painel-dev | todas as rotas `/painel-dev` com `auth` + `panel.dev`, conferido antes de buscar registros |
+| Credenciais criptografadas | todo `platform_settings` usa a `APP_KEY` |
+| Segredo nunca volta à página | só `••••••••` + 4 últimos caracteres; campo vazio mantém o valor |
+| Segredo fora de sessão e log | `dontFlash` e filtro do log |
+| Chave não vai para outro servidor | trocar o endereço da Evolution exige digitar a chave de novo |
+| Teste de conexão sem vazamento | sem redirecionamento, com tempo limite; mensagens genéricas; 10 por minuto |
+| Auditoria | taxa, status, planos e integrações (só os nomes das chaves) em `audit_logs` |
+
+### Limites conhecidos (painel)
+- Ainda sem segundo fator no painel-dev, que agora controla credenciais e taxas. É a próxima proteção recomendada.
+- Perder ou trocar a `APP_KEY` obriga a cadastrar as credenciais de novo. Guardar uma cópia em local seguro.

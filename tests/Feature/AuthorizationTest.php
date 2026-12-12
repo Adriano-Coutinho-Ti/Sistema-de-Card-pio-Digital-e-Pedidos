@@ -135,7 +135,7 @@ class AuthorizationTest extends TestCase
 
     public function test_painel_dev_so_para_o_perfil_dev(): void
     {
-        $this->get('/painel-dev')->assertForbidden();
+        $this->get('/painel-dev')->assertRedirect('/entrar');
         $this->como($this->membro(UserRole::Owner))->get('/painel-dev')->assertForbidden();
         $this->actingAs(User::factory()->create())->get('/painel-dev?is_platform_dev=1')->assertForbidden();
         $this->actingAs(User::factory()->platformDev()->create())->get('/painel-dev')->assertOk();

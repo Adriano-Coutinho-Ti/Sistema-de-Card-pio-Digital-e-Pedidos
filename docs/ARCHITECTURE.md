@@ -32,6 +32,16 @@ Cada página da loja: `auth` → `store.role` (loja da sessão + vínculo ativo)
 
 O banner e o rodapé estão nos layouts. A escolha fica no cookie `consentimento` (180 dias, criptografado) e em `consent_logs`.
 
+## Painel da plataforma (T005)
+| Rota | Função |
+|---|---|
+| `/painel-dev` | visão geral |
+| `/painel-dev/lojas`, `/lojas/{id}`, `/taxa`, `/status` | gestão das lojas |
+| `/painel-dev/planos` | planos do SaaS |
+| `/painel-dev/integracoes`, `/testar` | credenciais globais |
+
+A lista de lojas abre com esqueleto e busca a tabela no mesmo endereço.
+
 ## Fluxo de `/{slug}`
 1. Slug convertido para minúsculas; inválido ou reservado → 404.
 2. Loja inexistente, excluída ou `cancelled` → 404.

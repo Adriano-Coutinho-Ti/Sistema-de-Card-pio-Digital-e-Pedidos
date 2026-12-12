@@ -15,6 +15,16 @@ final class PanelMenu
         'dados-institucionais' => 'Dados e LGPD',
     ];
 
+    public static function dev(): array
+    {
+        return [
+            ['label' => 'Visão geral', 'url' => '/painel-dev'],
+            ['label' => 'Lojas', 'url' => '/painel-dev/lojas'],
+            ['label' => 'Planos', 'url' => '/painel-dev/planos'],
+            ['label' => 'Integrações', 'url' => '/painel-dev/integracoes'],
+        ];
+    }
+
     public static function for(UserRole $role): array
     {
         if ($role === UserRole::Courier) {

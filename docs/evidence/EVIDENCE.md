@@ -113,3 +113,15 @@ Site publicado: CSS e JavaScript carregam (200); `/`, `/up`, `/loja-indisponivel
 - Link de descadastro em 375 px: confirma com aviso e registra a revogação.
 - MySQL local: `consent_logs` com hash de IP, versão e hora. Dados de teste removidos.
 - Não verificado: e-mail real (sem SMTP), VPS.
+
+## 2026-12-12 — T004 publicada (commit db3dfcb)
+- VPS: `/criar-conta`, `/criar-loja`, `/entrar`, `/preferencias-cookies`, `/termos`, `/privacidade`, `/` e `/up` 200; `/painel` redireciona; `/painel-dev` e descadastro sem assinatura 403; `/.env` 404.
+- Banner e link no rodapé presentes; único script carregado é o do próprio sistema.
+- Não verificado: gravação em `consent_logs` na VPS (não gravei dados de teste na trilha real) e envio de e-mail.
+
+## 2026-12-12 — T005 (painel-dev)
+- Testes antes do código: 15 falharam, depois passaram. `php artisan test`: 85 aprovados.
+- Navegador: usuário comum 403; esqueleto visível; busca e filtro; taxa 1% → 2,5% com aviso; suspender e reativar; plano criado; chave salva ausente do HTML; teste contra endereço morto mostra aviso genérico.
+- MySQL local: valores de `platform_settings` criptografados; `audit_logs` com as alterações.
+- 375 px sem rolagem lateral nas quatro telas. Nenhuma rota com `admin`. Dados de teste removidos.
+- Não verificado: Evolution API real, VPS.

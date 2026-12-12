@@ -1,6 +1,13 @@
 <?php
 
 return [
+    'between' => ['numeric' => 'O campo :attribute precisa ficar entre :min e :max.'],
+    'boolean' => 'O campo :attribute é inválido.',
+    'decimal' => 'Use no máximo duas casas decimais em :attribute.',
+    'in' => 'Escolha uma opção válida.',
+    'integer' => 'O campo :attribute precisa ser um número inteiro.',
+    'numeric' => 'O campo :attribute precisa ser um número.',
+    'url' => 'Informe um endereço completo, começando por http:// ou https://.',
     'accepted' => 'É preciso aceitar os Termos de Uso e a Política de Privacidade.',
     'after' => 'Informe uma :attribute válida.',
     'before_or_equal' => 'É preciso ter 18 anos ou mais para criar uma loja.',
@@ -17,7 +24,9 @@ return [
     'string' => 'O campo :attribute é inválido.',
     'unique' => 'Este :attribute já está em uso.',
     'attributes' => [
-        'name' => 'nome', 'email' => 'e-mail', 'phone' => 'telefone', 'birth_date' => 'data de nascimento',
+        'name' => 'nome', 'price_monthly' => 'valor mensal', 'billing_cycle_days' => 'ciclo em dias',
+        'trial_days' => 'dias de teste', 'max_products' => 'limite de produtos', 'description' => 'descrição',
+        'evolution_url' => 'endereço da Evolution API', 'n8n_webhook_url' => 'endereço do n8n', 'email' => 'e-mail', 'phone' => 'telefone', 'birth_date' => 'data de nascimento',
         'password' => 'senha', 'store_name' => 'nome da loja', 'slug' => 'endereço da loja',
     ],
 ];

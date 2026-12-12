@@ -207,6 +207,67 @@ Alpine.data('cookieBanner', (state) => ({
     },
 }));
 
+/* Lista de lojas do painel: mostra o esqueleto enquanto busca a tabela. */
+Alpine.data('storeList', (fetchOnStart = true) => ({
+    loading: fetchOnStart,
+
+    init() {
+        if (fetchOnStart) this.load(window.location.href);
+    },
+
+    async load(url) {
+        this.loading = true;
+        const response = await fetch(url, {
+            headers: { 'X-Requested-With': 'XMLHttpRequest', Accept: 'text/html' },
+        }).catch(() => null);
+
+        // Sessão expirada: deixa o servidor levar ao login.
+        if (response?.redirected) {
+            window.location.reload();
+            return;
+        }
+
+        if (response?.ok) {
+            this.$refs.results.innerHTML = await response.text();
+        } else {
+            this.$refs.results.textContent = 'Não foi possível carregar a lista. Recarregue a página.';
+        }
+
+        this.loading = false;
+    },
+
+    filter() {
+        const query = new URLSearchParams(new FormData(this.$refs.filters));
+        const url = `${window.location.pathname}?${query}`;
+        window.history.replaceState(null, '', url);
+        this.load(url);
+    },
+
+    paginate(event) {
+        const link = event.target.closest('a[data-page]');
+        if (!link) return;
+
+        event.preventDefault();
+        const { pathname, search } = new URL(link.href);
+        window.history.replaceState(null, '', pathname + search);
+        this.load(pathname + search);
+    },
+
+    act({ action, id }) {
+        const base = `/painel-dev/lojas/${id}`;
+
+        if (action === 'show') window.location.href = base;
+        if (action === 'fee') window.location.href = `${base}#taxa`;
+
+        if (action === 'suspend' || action === 'reactivate') {
+            const form = this.$refs.statusForm;
+            form.action = `${base}/status`;
+            form.elements.action.value = action;
+            form.submit();
+        }
+    },
+}));
+
 Alpine.plugin(focus);
 window.Alpine = Alpine;
 window.notify = (type, message) => window.dispatchEvent(new CustomEvent('notify', { detail: { type, message } }));

@@ -32,3 +32,6 @@
 28. T003 enviada para a `main` com autorização do usuário e conferida no servidor. Pendente: usuário fazer o primeiro cadastro na VPS. Depois, receber a T004.
 29. Usuário confirmou a loja criada na VPS (tabelas da T003 ativas).
 30. T004 recebida e implementada no computador local. Decisões: criado `/criar-conta` (a task pede cadastro de cliente, que não existia); cadastro de loja passa a aceitar menor com autorização; banner com "Aceitar todos" além dos três botões pedidos. Aguardando autorização para publicar.
+31. T004 enviada para a `main` com autorização do usuário e conferida no servidor. Pendente: usuário escolher os cookies no site para confirmar a gravação. Depois, receber a T005.
+32. Usuário confirmou a gravação dos cookies na VPS.
+33. T005 recebida e implementada no computador local. Decisões: status `overdue` criado (sem cobrança, nada o marca ainda); auditoria em tabela, pois o log em arquivo se perde na implantação; indicadores de receita e volume zerados até existirem cobranças e pedidos; visitante em `/painel-dev` agora vai para o login. Aguardando autorização para publicar.

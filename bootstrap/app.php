@@ -35,6 +35,8 @@ return Application::configure(basePath: dirname(__DIR__))
         // A loja precisa estar definida antes de o Laravel buscar os models da rota.
         $middleware->prependToPriorityList(SubstituteBindings::class, ResolveStoreBySlug::class);
         $middleware->prependToPriorityList(SubstituteBindings::class, EnsureStoreRole::class);
+        // Quem não é do painel recebe 403 antes da busca, sem descobrir quais lojas existem.
+        $middleware->prependToPriorityList(SubstituteBindings::class, EnsurePanelDev::class);
 
         $middleware->trustProxies(at: array_filter(explode(',', (string) env(
             'TRUSTED_PROXIES', '10.0.0.0/8,172.16.0.0/12,192.168.0.0/16'
@@ -48,7 +50,8 @@ return Application::configure(basePath: dirname(__DIR__))
         // stop(): impede o log padrão, que gravaria valores sensíveis sem filtro.
         $exceptions->report(fn (Throwable $e) => app(ExceptionLogger::class)->log($e))->stop();
 
-        $exceptions->dontFlash(['current_password', 'password', 'password_confirmation', 'senha', 'token']);
+        $exceptions->dontFlash(['current_password', 'password', 'password_confirmation', 'senha', 'token',
+            'evolution_api_key', 'mp_access_token', 'mp_client_secret']);
 
         $exceptions->render(function (Throwable $e, Request $request) {
             if (config('app.debug') || ! ($request->is('api/*') || $request->expectsJson())

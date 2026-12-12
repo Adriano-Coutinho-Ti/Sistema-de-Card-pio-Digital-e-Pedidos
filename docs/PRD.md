@@ -28,3 +28,9 @@ Citados até agora (pelas rotas reservadas na T001): cliente final, loja (painel
 - Cadastro de lojista e de cliente com aceite registrado; menores de 18 informam o responsável.
 - Marketing sempre opcional, com saída em um clique pelo e-mail.
 - Cookies opcionais só depois do aceite.
+
+## Painel da plataforma (T005)
+- Taxa de marketplace por loja: padrão 1,00%, de 0 a 50%.
+- Loja suspensa sai do ar; reativada volta ao status anterior.
+- Planos mostram valor, ciclo, teste, arrependimento de 7 dias e a taxa por pedido.
+- Falta definir: cobrança das assinaturas (que marcará inadimplentes) e ligação da loja a um plano.
