@@ -21,3 +21,12 @@
 ## Textos e processo
 - Textos para o usuário em português, sem detalhe técnico.
 - Testes antes de entregar; documentos de `docs/` atualizados a cada task.
+
+## Interface
+- Proibido: gradiente roxo (ou violeta/índigo), emoji ou brilho neon em títulos, grade de 3 cartões lado a lado.
+- Alternar estruturas entre seções: destaque assimétrico, lista horizontal, bento de 2 ou 4 blocos.
+- Títulos demonstrativos com ganho mensurável e prazo; nunca texto genérico. Em tela pública, não publicar número que o cliente não tenha confirmado.
+- Tudo funciona por teclado, com foco visível; imagem sempre com `alt`; contraste mínimo 4,5:1.
+- Conteúdo nunca depende de efeito: sem JavaScript ou com movimento reduzido, tudo fica visível.
+- Usar os componentes de `components/ui` antes de criar outro.
+- Páginas de erro continuam independentes do build (`resources/views/layout.blade.php`).

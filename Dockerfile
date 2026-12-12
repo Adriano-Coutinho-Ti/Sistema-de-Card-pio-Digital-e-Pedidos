@@ -1,3 +1,11 @@
+# CSS e JavaScript são compilados numa etapa separada; o Node não vai para a imagem final.
+FROM node:24-slim AS assets
+WORKDIR /app
+COPY package.json package-lock.json .npmrc ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
 FROM php:8.4-apache
 
 RUN apt-get update && apt-get install -y --no-install-recommends unzip \
@@ -17,6 +25,7 @@ WORKDIR /var/www/html
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-interaction --no-scripts --no-autoloader --prefer-dist
 COPY . .
+COPY --from=assets /app/public/build public/build
 RUN mkdir -p storage/logs storage/framework/cache/data storage/framework/sessions storage/framework/views bootstrap/cache \
     && composer dump-autoload --no-dev --optimize \
     && chown -R www-data:www-data storage bootstrap/cache

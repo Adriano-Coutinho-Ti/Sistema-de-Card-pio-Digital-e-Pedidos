@@ -1,9 +1,190 @@
 @import 'tailwindcss';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+@source '../views';
+@source '../js';
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+/* Tema escuro (padrão): telas públicas do cardápio. */
+:root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --link: #fb923c;
+    --accent: #ea580c;   /* terracota vibrante: detalhes e brilho do cursor */
+    --primary: #c2410c;  /* tom mais fechado para botão com texto branco (AA) */
+    --secondary: #047857;
+    --danger: #b91c1c;
+    --on-action: #ffffff;
+    --focus: #fdba74;
+    --glass: rgb(255 255 255 / 0.08);
+    --line: rgb(255 255 255 / 0.16);
+    color-scheme: dark;
+}
+
+/* Tema claro: painéis. */
+[data-theme="light"] {
+    --bg: #f8fafc;
+    --panel: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --link: #9a3412;
+    --accent: #ea580c;
+    --primary: #c2410c;
+    --secondary: #047857;
+    --danger: #b91c1c;
+    --on-action: #ffffff;
+    --focus: #c2410c;
+    --glass: rgb(255 255 255 / 0.72);
+    --line: rgb(15 23 42 / 0.14);
+    color-scheme: light;
+}
+
+@theme inline {
+    --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --color-bg: var(--bg);
+    --color-panel: var(--panel);
+    --color-text: var(--text);
+    --color-muted: var(--muted);
+    --color-link: var(--link);
+    --color-accent: var(--accent);
+    --color-primary: var(--primary);
+    --color-secondary: var(--secondary);
+    --color-danger: var(--danger);
+    --color-on-action: var(--on-action);
+    --color-glass: var(--glass);
+    --color-line: var(--line);
+}
+
+@layer base {
+    body {
+        background: var(--bg);
+        color: var(--text);
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 2px;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    /* A barra fixa não pode cobrir o destino de um link ou o item focado. */
+    html {
+        scroll-padding-top: 5rem;
+    }
+}
+
+@layer components {
+    .btn {
+        display: inline-flex;
+        min-height: 2.75rem;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border: 1px solid transparent;
+        border-radius: 0.75rem;
+        padding: 0.5rem 1.25rem;
+        font-weight: 600;
+        cursor: pointer;
+        transform: translate(var(--mx, 0px), var(--my, 0px)) scale(var(--zoom, 1));
+        transition: transform 180ms ease, filter 180ms ease;
+    }
+
+    .btn:hover {
+        --zoom: 1.04;
+        filter: brightness(1.08);
+    }
+
+    .btn:active {
+        --zoom: 0.98;
+    }
+
+    .btn:disabled {
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+
+    .btn-primary { background: var(--primary); color: var(--on-action); }
+    .btn-secondary { background: var(--secondary); color: var(--on-action); }
+    .btn-danger { background: var(--danger); color: var(--on-action); }
+    .btn-ghost { border-color: var(--line); color: var(--text); }
+
+    .glass {
+        position: relative;
+        border: 1px solid var(--line);
+        border-radius: 1.25rem;
+        background: var(--glass);
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+    }
+
+    /* backdrop-filter cria uma camada própria: o cartão com menu aberto precisa ficar acima dos vizinhos. */
+    .glass:focus-within {
+        z-index: 20;
+    }
+
+    .skip-link {
+        position: absolute;
+        left: 1rem;
+        top: -5rem;
+        z-index: 60;
+        border-radius: 0.5rem;
+        background: var(--panel);
+        padding: 0.75rem 1rem;
+    }
+
+    .skip-link:focus {
+        top: 1rem;
+    }
+
+    .skeleton {
+        border-radius: 0.5rem;
+        background: var(--line);
+    }
+
+    /* Só entra em ação quando o JavaScript marca o elemento; sem JS tudo fica visível. */
+    .reveal-pending {
+        opacity: 0;
+        transform: translateY(1.5rem);
+    }
+
+    [data-reveal] {
+        transition: opacity 500ms ease, transform 500ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        [data-spotlight]::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 250ms ease;
+            background: radial-gradient(18rem circle at var(--x, 50%) var(--y, 50%), rgb(234 88 12 / 0.16), transparent 70%);
+        }
+
+        [data-spotlight]:hover::before {
+            opacity: 1;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal-pending {
+        opacity: 1;
+        transform: none;
+    }
+
+    .btn {
+        transform: none;
+    }
 }

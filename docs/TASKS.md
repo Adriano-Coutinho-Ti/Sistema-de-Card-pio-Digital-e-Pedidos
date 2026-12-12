@@ -3,7 +3,7 @@
 | Task | Conteúdo | Situação |
 |---|---|---|
 | T001 | Fundação: Laravel + MySQL, multi-loja, slugs reservados, erros e logs | Concluída e no ar |
-| T002 | Aguardando | — |
+| T002 | Base visual e componentes de interface | Concluída localmente; falta publicar |
 | T003 | Aguardando | — |
 | T004 | Aguardando | — |
 | T005 | Aguardando | — |
@@ -17,3 +17,10 @@
 - [x] Testes
 - [x] Commit e envio ao GitHub
 - [x] Implantação confirmada na VPS
+
+## T002
+- [x] Tokens de cor (tema claro e escuro)
+- [x] Layouts e componentes
+- [x] Efeitos (foco de luz, escala, magnético, revelar ao rolar, parallax)
+- [x] Guia visual local e testes
+- [ ] Publicação na VPS

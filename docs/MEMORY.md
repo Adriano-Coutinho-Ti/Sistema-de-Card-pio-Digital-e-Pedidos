@@ -21,3 +21,7 @@
 17. Novo teste após nova implantação: páginas continuam com erro 500, `/up` ok. Falta a linha de erro do log do container.
 18. Banco e tabelas confirmados no phpMyAdmin. Após publicar uma página temporária de diagnóstico (nova implantação), o site passou a funcionar; causa do 500 não confirmada. Página removida.
 19. T001 concluída e no ar. Pendência fora da task: conferir o volume de logs na VPS. Próximo passo: receber a T002.
+20. Conferido no servidor: diagnóstico removido e páginas respondendo como esperado. Aguardando a T002.
+21. T002 recebida e implementada: tokens, layouts, componentes, efeitos e `/guia-visual` (local). Dockerfile ganhou etapa de build com Node.
+22. Decisões da IA: botões em `#C2410C` e `#047857` por contraste; acordeão com `<details>` nativo; páginas de erro sem dependência do build; títulos das páginas públicas provisórias sem números.
+23. T002 enviada para a `main`, com autorização do usuário. Pendente: confirmar o site na VPS. Depois, receber a T003.

@@ -17,3 +17,6 @@ storage/*.key
 phpunit.xml
 AGENTS.md
 CLAUDE.md
+.claude
+public/build
+public/hot

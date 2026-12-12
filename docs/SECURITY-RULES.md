@@ -43,3 +43,12 @@
 - [Mercado Pago — Webhooks](https://www.mercadopago.com.br/developers/pt/docs/your-integrations/notifications/webhooks) (não detalha o cálculo da assinatura)
 - [Evolution API — versões](https://github.com/EvolutionAPI/evolution-api/releases) (visto só pelo resumo da busca)
 - LGPD: apenas fontes secundárias pela busca; confirmar na Resolução CD/ANPD nº 15/2024
+
+## Interface (T002)
+| Regra | Como está implementada |
+|---|---|
+| Texto de sessão e dados não viram código | `Js::from` nos componentes, `x-text` e `{{ }}` |
+| Guia visual fora de produção | a rota responde 404 fora do ambiente local |
+| Sem scripts ou fontes de terceiros | tudo compilado e servido pelo próprio sistema |
+
+Pendência para a CSP: o Alpine padrão exige `unsafe-eval`; ao ativar a política, avaliar o pacote `@alpinejs/csp`.

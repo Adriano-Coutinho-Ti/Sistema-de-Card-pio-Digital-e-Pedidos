@@ -57,3 +57,23 @@ Página temporária de diagnóstico: APP_KEY, criptografia, banco (4 migrations)
 **Causa não confirmada.** O erro sumiu com a nova implantação; a hipótese é que o contêiner anterior ainda usava configuração em cache, gerada antes do último ajuste das variáveis.
 
 **Gate da T001: aprovado.** Página de diagnóstico removida em seguida.
+
+Conferência final após nova implantação: `/diagnostico.php` 404; `/`, `/up` e `/loja-indisponivel` 200; `/loja-teste`, `/painel-dev`, `/.env` e `/docs/MEMORY.md` 404.
+
+## 2026-12-12 — T002 (base visual)
+
+| Verificação | Resultado |
+|---|---|
+| `php artisan test` | OK — 34 testes, 311 verificações |
+| Menu hambúrguer em 375px | abre, prende o foco, fecha com Esc e devolve o foco; sem rolagem lateral |
+| 768px: seleção, três pontos e acordeão por teclado | OK |
+| Avisos | canto superior direito; vindos da sessão e do navegador |
+| Contraste do texto renderizado | nenhum item abaixo de 4,5:1 (tema escuro: 34; claro: 32) |
+| Revelar ao rolar | aparece ao rolar; sem JavaScript tudo visível |
+| Movimento reduzido | coberto por regra CSS; **não simulado no navegador** |
+| Efeitos de mouse (magnético, foco de luz) | **não verificados visualmente** |
+| Compilação em cópia limpa (`npm ci` + build) | OK |
+| `npm audit` | nenhum alerta |
+| `docker build` | **Não executado**: sem Docker nesta máquina |
+
+Defeito achado no teste e corrigido: o foco não entrava no menu de três pontos nem na lista de seleção.

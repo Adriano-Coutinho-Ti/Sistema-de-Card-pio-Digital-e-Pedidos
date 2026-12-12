@@ -7,6 +7,7 @@
 | `/{slug}` | Página da loja (provisória) |
 | `/loja-indisponivel` | Aviso de loja suspensa |
 | `/up` | Checagem de saúde do servidor |
+| `/guia-visual` | Guia dos componentes (só ambiente local) |
 
 ## Fluxo de `/{slug}`
 1. Slug convertido para minúsculas; inválido ou reservado → 404.
@@ -20,4 +21,6 @@
 | Resolução da loja | `app/Http/Middleware/ResolveStoreBySlug.php` |
 | Isolamento | `app/Tenancy/CurrentStore.php`, `app/Models/Concerns/BelongsToStore.php`, `app/Models/Scopes/StoreScope.php` |
 | Erros e logs | `bootstrap/app.php`, `app/Exceptions/ExceptionLogger.php`, `app/Support/LogSanitizer.php` |
+| Layouts e componentes | `resources/views/layouts/`, `resources/views/components/ui/` |
+| Comportamentos | `resources/js/app.js` |
 | Páginas | `resources/views/` |

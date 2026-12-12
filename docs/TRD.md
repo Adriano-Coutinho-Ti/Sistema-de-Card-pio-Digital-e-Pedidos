@@ -5,6 +5,7 @@
 | Linguagem | PHP 8.4 (mínimo 8.3) |
 | Framework | Laravel 13 |
 | Banco | MySQL 8.4 |
+| Front-end | Blade, Tailwind 4, Alpine.js 3 (com plugin focus), Vite 8 |
 | Testes | PHPUnit 12; estilo com Laravel Pint |
 | Hospedagem | VPS Hostinger, build pelo `Dockerfile` (Apache, porta 80) |
 | Idioma e fuso | `pt_BR`, `America/Sao_Paulo` |
@@ -17,6 +18,8 @@ composer install
 copy .env.example .env      # preencher banco
 php artisan key:generate
 php artisan migrate
+npm install
+npm run build
 php artisan test
 ```
 

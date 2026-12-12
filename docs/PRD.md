@@ -14,6 +14,7 @@ Citados até agora (pelas rotas reservadas na T001): cliente final, loja (painel
 |---|---|
 | Endereço próprio por loja, com isolamento de dados | Base pronta (T001) |
 | Páginas de erro e de loja indisponível | Pronto (T001) |
+| Identidade visual e componentes de interface | Pronto (T002) |
 | Cardápio, pedidos, delivery | Aguardando as próximas tasks |
 | Pagamento pelo Mercado Pago, com taxa da plataforma (padrão 1%) | Campos criados; integração aguardando |
 | WhatsApp pela Evolution API | Campos criados; integração aguardando |

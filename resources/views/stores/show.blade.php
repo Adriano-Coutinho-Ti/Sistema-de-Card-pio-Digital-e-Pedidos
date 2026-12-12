@@ -1,7 +1,9 @@
-@extends('layout')
+@extends('layouts.app')
 @section('title', $store->name)
 @section('content')
-    <span class="selo">Em construção</span>
-    <h1>{{ $store->name }}</h1>
-    <p>O cardápio desta loja estará disponível em breve.</p>
+    <div class="mx-auto max-w-xl py-16 text-center">
+        <p class="mb-6 inline-block rounded-full bg-primary px-4 py-1 font-bold text-on-action">Em construção</p>
+        <h1 class="mb-4 text-3xl font-bold sm:text-4xl">{{ $store->name }}</h1>
+        <p class="text-muted">O cardápio desta loja estará disponível em breve.</p>
+    </div>
 @endsection
