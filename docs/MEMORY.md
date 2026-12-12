@@ -19,3 +19,5 @@
 15. Após o envio, o banco `cardapio` não apareceu no phpMyAdmin da VPS. Aguardando o log da implantação. Alternativa: criar o banco por SQL no phpMyAdmin, sem informar a senha do root ao sistema (o servidor MySQL é compartilhado com outros sistemas).
 16. Variáveis cadastradas. Site com erro 500 nas páginas (`/up` ok). Aguardando nova implantação e, se persistir, a linha de erro do log do container. URL: https://sistema-cardapio-sistema-pedidos.tolici.easypanel.host
 17. Novo teste após nova implantação: páginas continuam com erro 500, `/up` ok. Falta a linha de erro do log do container.
+18. Banco e tabelas confirmados no phpMyAdmin. Após publicar uma página temporária de diagnóstico (nova implantação), o site passou a funcionar; causa do 500 não confirmada. Página removida.
+19. T001 concluída e no ar. Pendência fora da task: conferir o volume de logs na VPS. Próximo passo: receber a T002.

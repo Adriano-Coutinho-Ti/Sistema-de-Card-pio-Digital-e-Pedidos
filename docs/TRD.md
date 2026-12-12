@@ -36,3 +36,5 @@ Servidor `codernex_sql-codernex:3306`. Ao iniciar, `docker/prepare-database.php`
 | `TRUSTED_PROXIES` | rede do proxy, se diferente das redes privadas |
 
 Criar **volume persistente** em `/var/www/html/storage/logs`; sem ele os logs somem a cada implantação.
+
+**Depois de mudar qualquer variável no painel, implante novamente:** a configuração é guardada em cache quando o contêiner inicia.

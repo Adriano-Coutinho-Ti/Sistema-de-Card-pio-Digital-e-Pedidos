@@ -45,3 +45,15 @@ Critérios do "Pronto quando" atendidos localmente. Falta: commit no repositóri
 T001 **não** aprovada na VPS até as páginas responderem.
 
 Novo teste após reimplantar: mesmo resultado (500 nas páginas, `/up` 200).
+
+### Resolução do erro 500 na VPS (2026-12-12)
+Página temporária de diagnóstico: APP_KEY, criptografia, banco (4 migrations), sessões, cache, pastas e página inicial OK. Depois dessa implantação:
+
+| Endereço | Resultado |
+|---|---|
+| `/` e `/loja-indisponivel` | 200 |
+| `/loja-teste` e `/painel-dev` | 404 amigável |
+
+**Causa não confirmada.** O erro sumiu com a nova implantação; a hipótese é que o contêiner anterior ainda usava configuração em cache, gerada antes do último ajuste das variáveis.
+
+**Gate da T001: aprovado.** Página de diagnóstico removida em seguida.

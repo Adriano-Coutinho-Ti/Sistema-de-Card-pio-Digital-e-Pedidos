@@ -2,7 +2,7 @@
 
 | Task | Conteúdo | Situação |
 |---|---|---|
-| T001 | Fundação: Laravel + MySQL, multi-loja, slugs reservados, erros e logs | Enviada ao GitHub; aguardando confirmação na VPS |
+| T001 | Fundação: Laravel + MySQL, multi-loja, slugs reservados, erros e logs | Concluída e no ar |
 | T002 | Aguardando | — |
 | T003 | Aguardando | — |
 | T004 | Aguardando | — |
@@ -16,4 +16,4 @@
 - [x] Mensagens genéricas, páginas de erro e log diário sem credenciais
 - [x] Testes
 - [x] Commit e envio ao GitHub
-- [ ] Implantação confirmada na VPS
+- [x] Implantação confirmada na VPS
