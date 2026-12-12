@@ -21,6 +21,9 @@
 - Nova área da loja sempre com `auth` + `store.role:...`; financeiro e configurações só `owner`.
 - Caminho fixo novo entra antes de `/{slug}` e em `config/reserved_slugs.php`.
 
+- Script de terceiros só por `config/lgpd.php` (nunca direto na tela); e-mail sempre no layout base, com descadastro.
+- Mudou o texto dos Termos ou da Política: mudar `policy_version`.
+
 ## Textos e processo
 - Textos para o usuário em português, sem detalhe técnico.
 - Testes antes de entregar; documentos de `docs/` atualizados a cada task.

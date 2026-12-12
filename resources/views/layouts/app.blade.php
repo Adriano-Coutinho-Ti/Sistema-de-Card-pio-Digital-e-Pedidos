@@ -22,6 +22,8 @@
         @yield('content')
     </main>
 
+    <x-lgpd.footer />
     <x-ui.toast />
+    <x-lgpd.cookie-banner />
 </body>
 </html>

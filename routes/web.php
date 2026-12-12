@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\PrivacyPreferenceController;
 use App\Support\PanelMenu;
 use App\Tenancy\CurrentStore;
 use Illuminate\Http\Request;
@@ -37,6 +38,8 @@ Route::middleware('guest')->group(function () {
     Route::post('/entrar', [AuthController::class, 'login']);
     Route::get('/criar-loja', [AuthController::class, 'showRegisterStore'])->name('register.store');
     Route::post('/criar-loja', [AuthController::class, 'registerStore'])->middleware('throttle:6,1,criar-loja');
+    Route::get('/criar-conta', [AuthController::class, 'showRegisterCustomer'])->name('register.customer');
+    Route::post('/criar-conta', [AuthController::class, 'registerCustomer'])->middleware('throttle:6,1,criar-conta');
     Route::get('/recuperar-senha', [AuthController::class, 'showForgotPassword'])->name('password.request');
     Route::post('/recuperar-senha', [AuthController::class, 'sendResetLink'])->middleware('throttle:6,1,recuperar');
     Route::get('/recuperar-senha/{token}', [AuthController::class, 'showResetPassword'])->name('password.reset');
@@ -45,6 +48,12 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::post('/sair', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+
+Route::get('/preferencias-cookies', [PrivacyPreferenceController::class, 'show'])->name('cookies.show');
+Route::post('/preferencias-cookies', [PrivacyPreferenceController::class, 'store'])
+    ->middleware('throttle:20,1,cookies')->name('cookies.store');
+Route::get('/descadastrar-marketing/{token}', [PrivacyPreferenceController::class, 'unsubscribe'])
+    ->middleware(['signed:relative', 'throttle:20,1,descadastro'])->name('marketing.unsubscribe');
 
 Route::view('/termos', 'legal.draft', ['title' => 'Termos de Uso']);
 Route::view('/privacidade', 'legal.draft', ['title' => 'Política de Privacidade']);

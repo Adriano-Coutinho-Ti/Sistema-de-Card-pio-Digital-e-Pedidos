@@ -75,3 +75,24 @@ Pendência para a CSP: o Alpine padrão exige `unsafe-eval`; ao ativar a políti
 - Quem souber o e-mail de alguém pode bloquear o login dele por 1 minuto de cada vez.
 - Ainda não há segundo fator no painel-dev.
 - `SESSION_SECURE_COOKIE` precisa estar `true` na VPS.
+
+## LGPD (T004)
+| Regra | Como está implementada |
+|---|---|
+| Sem cadastro sem aceite | validado no servidor; aceite e usuário gravados na mesma transação |
+| Trilha de auditoria | `ConsentLog` recusa alterar e apagar |
+| Versão do documento | `config/lgpd.php` (`policy_version`); mudar a versão reapresenta o banner |
+| Coleta mínima | cliente: nome, e-mail, nascimento e senha; dados do responsável só para menores; nenhum documento é coletado |
+| Nada pré-marcado | marketing e cookies opcionais |
+| Rastreadores | declarados em `config/lgpd.php`, ficam em `<template>` inerte até o aceite da categoria |
+| Descadastro | link assinado, um clique, também registra a revogação |
+| Log de erros | nascimento e dados do responsável são removidos |
+| Treino de IA | os dados não são usados |
+
+### Limites conhecidos (LGPD)
+- A autorização do responsável é **declarada pelo próprio menor**; não há verificação. Para crianças (menores de 12) a LGPD (art. 14) pede consentimento específico do responsável e esforço razoável de conferência.
+- Menor de idade pode criar loja com autorização declarada; a validade do contrato precisa de revisão jurídica.
+- Termos e Política ainda são rascunho.
+- A imutabilidade é garantida pela aplicação, não pelo banco.
+- Contas criadas antes da T004 não têm registro em `consent_logs`.
+- Falta definir prazo de retenção dos registros e a tela para a pessoa consultar, exportar ou excluir os dados.

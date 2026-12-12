@@ -15,6 +15,7 @@
         <p class="mt-6 flex flex-wrap justify-between gap-3 text-sm">
             <a class="rounded text-link underline underline-offset-4" href="/recuperar-senha">Esqueci minha senha</a>
             <a class="rounded text-link underline underline-offset-4" href="/criar-loja">Cadastrar minha loja</a>
+            <a class="rounded text-link underline underline-offset-4" href="/criar-conta">Criar conta de cliente</a>
         </p>
     </x-ui.auth-card>
 @endsection

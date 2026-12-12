@@ -16,7 +16,7 @@ class User extends Authenticatable
     /* is_platform_dev e os aceites ficam de fora: só o sistema grava. */
     protected $fillable = ['name', 'email', 'phone', 'birth_date', 'password', 'marketing_opt_in'];
 
-    protected $hidden = ['password', 'remember_token', 'parental_consent_document_hash'];
+    protected $hidden = ['password', 'remember_token', 'parental_consent_document_hash', 'marketing_unsubscribe_token'];
 
     protected $attributes = ['is_platform_dev' => false, 'marketing_opt_in' => false];
 

@@ -44,3 +44,9 @@ Fonte: a do sistema do aparelho.
 - Cadastro em dois grupos (responsável e loja), com prévia do endereço enquanto digita.
 - Botão mostra "Entrando…"/"Criando…" e bloqueia envio duplo.
 - Painéis: tema claro, menu conforme o papel, botão "Sair" sempre visível.
+
+## Privacidade (T004)
+- Banner de cookies em vidro, no rodapé, sem bloquear a página; "Recusar opcionais" tem o mesmo destaque de "Aceitar todos".
+- "Configurar preferências" abre as categorias (`details`), desmarcadas.
+- Campos do responsável aparecem quando a data indica menos de 18 anos.
+- Aceite obrigatório e marketing opcional em blocos separados.

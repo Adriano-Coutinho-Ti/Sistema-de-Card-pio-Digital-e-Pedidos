@@ -48,3 +48,8 @@ Criar **volume persistente** em `/var/www/html/storage/logs`; sem ele os logs so
 - `APP_URL` precisa ser o endereço público (usado no link de recuperação).
 - `SESSION_SECURE_COOKIE=true` em produção.
 - Painel-dev: definir `PANEL_DEV_EMAIL` e `PANEL_DEV_PASSWORD`, implantar, e apagar as duas variáveis depois.
+
+## LGPD (T004)
+- `LGPD_IP_SALT` (opcional): sal do hash de IP; sem ele usa a `APP_KEY`.
+- Novo rastreador: acrescentar em `config/lgpd.php` > `scripts`, nunca direto no layout.
+- Novo e-mail: estender `emails.layouts.base` e passar `unsubscribeUrl`.

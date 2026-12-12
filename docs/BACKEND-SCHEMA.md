@@ -50,3 +50,15 @@
 
 ## Relacionamentos
 Toda tabela futura de loja: `tenant_id` → `stores.id`, com índice e chave estrangeira.
+
+## `consent_logs` (T004)
+| Campo | Observação |
+|---|---|
+| `user_id` | opcional, sem chave estrangeira para a trilha não mudar se o usuário for excluído |
+| `session_token` | identificador do visitante (aleatório ou hash da sessão) |
+| `ip_hash` | SHA-256 com sal (HMAC); o IP não é gravado |
+| `user_agent` | até 512 caracteres |
+| `consent_type` | `terms_privacy`, `marketing_email`, `analytics_cookies`, `marketing_pixels`, `parental_authorization` |
+| `granted`, `policy_version`, `created_at` | a escolha, a versão do documento e a hora |
+
+Novos campos em `users`: `parental_consent_relationship` (`mae`, `pai`, `tutor`, `outro`) e `marketing_unsubscribe_token`.

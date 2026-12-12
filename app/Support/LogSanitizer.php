@@ -9,7 +9,7 @@ final class LogSanitizer
 {
     private const REMOVED = '[REMOVIDO]';
 
-    private const SENSITIVE_KEYS = '/pass|senha|token|secret|segredo|authorization|cookie|api[_-]?key|client_key|card|cartao|cvv|cvc|cpf|cnpj|signature|pix/i';
+    private const SENSITIVE_KEYS = '/pass|senha|token|secret|segredo|authorization|cookie|api[_-]?key|client_key|card|cartao|cvv|cvc|cpf|cnpj|signature|pix|birth|parental/i';
 
     public static function data(mixed $value, int $depth = 0): mixed
     {

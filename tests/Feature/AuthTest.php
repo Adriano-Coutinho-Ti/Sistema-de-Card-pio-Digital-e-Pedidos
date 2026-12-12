@@ -101,7 +101,7 @@ class AuthTest extends TestCase
             'password' => ['curta1A', 'semmaiuscula1', 'SEMMINUSCULA1', 'SemNumeroAqui'],
             'slug' => ['ab', 'painel', 'entrar', 'sair', 'criar-loja', 'painel-dev'],
             'email' => ['ja@existe.com', 'nao-e-email'],
-            'birth_date' => [now()->subYears(17)->toDateString(), 'ontem'],
+            'birth_date' => [now()->addDay()->toDateString(), 'ontem'],
             'phone' => ['123'],
             'terms' => [''],
         ];

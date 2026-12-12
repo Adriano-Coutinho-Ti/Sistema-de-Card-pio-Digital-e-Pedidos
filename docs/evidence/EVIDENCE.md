@@ -99,3 +99,17 @@ Site publicado: CSS e JavaScript carregam (200); `/`, `/up`, `/loja-indisponivel
 - Dados de teste removidos do banco local.
 - Revisão com as Web Interface Guidelines (Vercel): corrigidos o foco no primeiro campo com erro e o topo fixo sobre o campo em foco; teste novo (57 no total).
 - Não verificado: `docker build`, envio real de e-mail, VPS.
+
+## 2026-12-12 — T003 publicada (commit 9aa3381)
+- VPS: `/entrar`, `/criar-loja`, `/recuperar-senha`, `/termos`, `/privacidade`, `/` e `/up` 200; `/painel`, `/painel/financeiro` e `/entregador` sem login redirecionam para `/entrar`; `/painel-dev` 403; `/admin`, `/guia-visual` e `/.env` 404.
+- Cookies de sessão com `secure` e `httponly`.
+- Não verificado: migration nova no banco da VPS (só um cadastro real confirma), envio de e-mail, acesso painel-dev.
+
+## 2026-12-12 — T004 (LGPD)
+- Testes antes do código: 14 novos falharam, depois passaram. `php artisan test`: 71 aprovados.
+- Navegador: antes do aceite, nenhuma chamada a rastreador (só as do antivírus Kaspersky do computador local); após "Aceitar selecionados" com analíticos, só o script analítico de teste carregou.
+- Recusar depois de aceitar recarrega a página sem o script; o formulário não se perde ao aceitar.
+- Menor sem responsável não envia; com responsável cadastra e grava `parental_authorization`.
+- Link de descadastro em 375 px: confirma com aviso e registra a revogação.
+- MySQL local: `consent_logs` com hash de IP, versão e hora. Dados de teste removidos.
+- Não verificado: e-mail real (sem SMTP), VPS.

@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Store;
 use App\Models\StoreUser;
 use App\Models\User;
+use App\Services\LgpdConsentService;
 use App\Support\HomePath;
 use App\Support\SecurityLog;
 use App\Support\StoreSlug;
@@ -79,12 +80,34 @@ class AuthController extends Controller
         return redirect()->route('login')->with('success', 'Você saiu do sistema.');
     }
 
+    public function showRegisterCustomer(): View
+    {
+        return view('auth.register-customer');
+    }
+
+    public function registerCustomer(Request $request, LgpdConsentService $consents): RedirectResponse
+    {
+        $this->normalizeEmail($request);
+        $data = $this->validateAccount($request, $consents);
+
+        try {
+            $user = DB::transaction(fn () => $this->createUser($request, $consents, $data));
+        } catch (UniqueConstraintViolationException) {
+            throw ValidationException::withMessages(['email' => 'Este e-mail acabou de ser usado.']);
+        }
+
+        Auth::login($user);
+        $request->session()->regenerate();
+
+        return redirect('/')->with('success', 'Conta criada.');
+    }
+
     public function showRegisterStore(): View
     {
         return view('auth.register-store');
     }
 
-    public function registerStore(Request $request): RedirectResponse
+    public function registerStore(Request $request, LgpdConsentService $consents): RedirectResponse
     {
         $this->normalizeEmail($request);
         $request->merge([
@@ -92,33 +115,20 @@ class AuthController extends Controller
             'phone' => preg_replace('/\D+/', '', (string) $request->input('phone')),
         ]);
 
-        $data = $request->validate([
-            'name' => ['required', 'string', 'max:120'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
+        $data = $this->validateAccount($request, $consents, [
             'phone' => ['required', 'regex:/^\d{10,13}$/'],
-            'birth_date' => ['required', 'date', 'after:1900-01-01', 'before_or_equal:'.now()->subYears(18)->toDateString()],
-            'password' => ['required', 'max:200', $this->passwordRule()],
+        ], [
             'store_name' => ['required', 'string', 'max:120'],
             'slug' => ['required', function (string $attribute, mixed $value, Closure $fail) {
                 if (! StoreSlug::isValid((string) $value)) {
                     $fail('Escolha um endereço de 3 a 60 letras, números ou hifens que não seja reservado.');
                 }
             }, 'unique:stores,slug'],
-            'terms' => ['accepted'],
         ]);
 
         try {
-            [$user, $store] = DB::transaction(function () use ($data, $request) {
-                $user = new User([
-                    ...collect($data)->only(['name', 'email', 'phone', 'birth_date', 'password'])->all(),
-                    'marketing_opt_in' => $request->boolean('marketing_opt_in'),
-                ]);
-                $user->forceFill([
-                    'terms_accepted_at' => now(),
-                    'privacy_accepted_at' => now(),
-                    'marketing_opt_in_at' => $request->boolean('marketing_opt_in') ? now() : null,
-                ])->save();
-
+            [$user, $store] = DB::transaction(function () use ($data, $request, $consents) {
+                $user = $this->createUser($request, $consents, $data);
                 $store = Store::create(['name' => $data['store_name'], 'slug' => $data['slug']]);
                 StoreUser::link($store, $user, UserRole::Owner);
 
@@ -179,6 +189,31 @@ class AuthController extends Controller
         }
 
         return redirect()->route('login')->with('updated', 'Senha alterada. Entre com a nova senha.');
+    }
+
+    /** Regras comuns aos cadastros, na ordem em que os campos aparecem na tela. */
+    private function validateAccount(Request $request, LgpdConsentService $consents, array $contact = [], array $extra = []): array
+    {
+        return $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
+            ...$contact,
+            'birth_date' => $consents->birthDateRules(),
+            ...$consents->parentalRules($request->input('birth_date')),
+            'password' => ['required', 'max:200', $this->passwordRule()],
+            ...$extra,
+            'terms' => ['accepted'],
+        ], $consents->messages());
+    }
+
+    /** Coleta mínima: só o que a conta precisa. */
+    private function createUser(Request $request, LgpdConsentService $consents, array $data): User
+    {
+        $user = new User(collect($data)->only(['name', 'email', 'phone', 'birth_date', 'password'])->all());
+        $user->save();
+        $consents->recordSignup($request, $user, $data);
+
+        return $user;
     }
 
     private function rejected(string $message): RedirectResponse

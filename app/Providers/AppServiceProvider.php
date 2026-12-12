@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Services\LgpdConsentService;
 use App\Tenancy\CurrentStore;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -28,9 +29,10 @@ class AppServiceProvider extends ServiceProvider
 
             return (new MailMessage)
                 ->subject('Recuperação de senha')
-                ->line('Recebemos um pedido para criar uma nova senha.')
-                ->action('Criar nova senha', $url)
-                ->line('O link vale por 60 minutos. Se você não pediu, ignore este e-mail.');
+                ->view('emails.reset-password', [
+                    'unsubscribeUrl' => app(LgpdConsentService::class)->unsubscribeUrl($user),
+                ])
+                ->action('Criar nova senha', $url);
         });
     }
 }

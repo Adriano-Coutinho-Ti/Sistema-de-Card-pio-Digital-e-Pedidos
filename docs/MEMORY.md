@@ -29,3 +29,6 @@
 25. Usuário pediu: telas da loja e do painel seguindo taste-skill, web-design-guidelines, awesome-design-md e playwright-cli (já instaladas). Revisados os componentes e aplicados ajustes (sem commit).
 26. T003 recebida e implementada no computador local: usuários, vínculos, middlewares, telas de acesso, painéis mínimos, log de segurança.
 27. Decisões da IA: loja em uso guardada na sessão; loja suspensa só para o dono; 18+ no cadastro de loja; consentimento dos pais só reservado na tabela; seeder sem conta de exemplo; painel-dev criado por variáveis do servidor; `/termos` e `/privacidade` com texto provisório. Aguardando autorização para publicar.
+28. T003 enviada para a `main` com autorização do usuário e conferida no servidor. Pendente: usuário fazer o primeiro cadastro na VPS. Depois, receber a T004.
+29. Usuário confirmou a loja criada na VPS (tabelas da T003 ativas).
+30. T004 recebida e implementada no computador local. Decisões: criado `/criar-conta` (a task pede cadastro de cliente, que não existia); cadastro de loja passa a aceitar menor com autorização; banner com "Aceitar todos" além dos três botões pedidos. Aguardando autorização para publicar.

@@ -123,6 +123,90 @@ Alpine.data('slugPreview', (initial = '') => ({
     },
 }));
 
+/* Mostra os campos do responsável quando a data informada é de menor de 18 anos. */
+Alpine.data('ageGate', (initial = '') => ({
+    birth: initial,
+
+    get minor() {
+        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(this.birth);
+        if (!match || Number(match[1]) < 1900) return false;
+
+        const today = new Date();
+        const limit = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+
+        return new Date(match[1], match[2] - 1, match[3]) > limit;
+    },
+}));
+
+/* Liga só os scripts das categorias aceitas. */
+function activateConsentedScripts(consent) {
+    document.querySelectorAll('template[data-consent]:not([data-active])').forEach((template) => {
+        if (!consent[template.dataset.consent]) return;
+
+        template.dataset.active = '';
+        template.content.querySelectorAll('script').forEach((inert) => {
+            const script = document.createElement('script');
+            [...inert.attributes].forEach((attribute) => script.setAttribute(attribute.name, attribute.value));
+            script.textContent = inert.textContent;
+            document.head.appendChild(script);
+        });
+    });
+}
+
+Alpine.data('cookieBanner', (state) => ({
+    open: state.open,
+    analytics: state.analytics,
+    marketing: state.marketing,
+
+    init() {
+        if (state.decided) activateConsentedScripts(state);
+
+        /* O aviso não pode esconder o fim da página (botões de envio, rodapé). */
+        const space = () => {
+            document.body.style.paddingBottom = this.open ? `${this.$el.offsetHeight}px` : '';
+        };
+        new ResizeObserver(space).observe(this.$el);
+        this.$watch('open', () => this.$nextTick(space));
+    },
+
+    reopen() {
+        this.open = true;
+        this.$refs.details.open = true;
+        this.$nextTick(() => setTimeout(() => this.$el.querySelector('#cookie-title').focus()));
+    },
+
+    async save(event) {
+        const data = new FormData(event.target);
+        data.set('choice', event.submitter.value);
+
+        const response = await fetch(event.target.action, {
+            method: 'POST',
+            headers: { Accept: 'application/json' },
+            body: data,
+        }).catch(() => null);
+
+        if (!response?.ok) {
+            window.notify('error', 'Não foi possível salvar. Recarregue a página e tente de novo.');
+            return;
+        }
+
+        const choice = await response.json();
+        const loaded = [...document.querySelectorAll('template[data-consent][data-active]')];
+
+        // Um script já carregado não pode ser desligado: a página é recarregada sem ele.
+        if (loaded.some((template) => !choice[template.dataset.consent])) {
+            window.location.reload();
+            return;
+        }
+
+        this.analytics = choice.analytics;
+        this.marketing = choice.marketing;
+        this.open = false;
+        activateConsentedScripts(choice);
+        window.notify('success', 'Preferências de cookies salvas.');
+    },
+}));
+
 Alpine.plugin(focus);
 window.Alpine = Alpine;
 window.notify = (type, message) => window.dispatchEvent(new CustomEvent('notify', { detail: { type, message } }));

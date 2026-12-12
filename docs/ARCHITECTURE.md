@@ -23,6 +23,15 @@
 Entrada: valida → confere limite → autentica → nova sessão → guarda `store_id` → leva à área do perfil.
 Cada página da loja: `auth` → `store.role` (loja da sessão + vínculo ativo) → define a loja atual → limpa ao final.
 
+## Privacidade (T004)
+| Rota | Função |
+|---|---|
+| `/criar-conta` | cadastro do cliente final |
+| `/preferencias-cookies` | ver e salvar a escolha de cookies |
+| `/descadastrar-marketing/{token}` | sair do marketing (link assinado) |
+
+O banner e o rodapé estão nos layouts. A escolha fica no cookie `consentimento` (180 dias, criptografado) e em `consent_logs`.
+
 ## Fluxo de `/{slug}`
 1. Slug convertido para minúsculas; inválido ou reservado → 404.
 2. Loja inexistente, excluída ou `cancelled` → 404.

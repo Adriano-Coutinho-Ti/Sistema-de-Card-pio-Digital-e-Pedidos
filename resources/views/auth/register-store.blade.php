@@ -6,12 +6,14 @@
     <x-ui.auth-card title="Cadastrar minha loja" subtitle="Crie o seu acesso e escolha o endereço do cardápio.">
         <form method="post" action="/criar-loja" class="space-y-4" x-data="{ sending: false }" x-on:submit="sending = true" x-on:pageshow.window="sending = false">
             @csrf
-            <fieldset class="space-y-4">
+            <fieldset class="space-y-4" x-data="ageGate({{ Illuminate\Support\Js::from(old('birth_date', '')) }})">
                 <legend class="mb-2 text-lg font-bold">Responsável</legend>
                 <x-ui.field name="name" label="Nome completo" autocomplete="name" maxlength="120" required />
                 <x-ui.field name="email" label="E-mail" type="email" autocomplete="email" inputmode="email" spellcheck="false" required />
                 <x-ui.field name="phone" label="Telefone ou WhatsApp" type="tel" autocomplete="tel-national" inputmode="tel" hint="Com DDD." required />
-                <x-ui.field name="birth_date" label="Data de nascimento" type="date" autocomplete="bday" required />
+                <x-ui.field name="birth_date" label="Data de nascimento" type="date" autocomplete="bday" min="1900-01-02"
+                    max="{{ today()->toDateString() }}" x-on:input="birth = $event.target.value" required />
+                <x-lgpd.age-parental-fields />
                 <x-ui.field name="password" label="Senha" type="password" autocomplete="new-password" minlength="8"
                     hint="No mínimo 8 caracteres, com letra maiúscula, minúscula e número." required />
             </fieldset>
@@ -29,19 +31,7 @@
                 </div>
             </fieldset>
 
-            <div class="space-y-3">
-                <label class="flex cursor-pointer items-start gap-3">
-                    <input type="checkbox" name="terms" value="1" class="mt-1 size-5 shrink-0 accent-primary" @checked(old('terms')) required>
-                    <span>Li e aceito os <a class="text-link underline" href="/termos" target="_blank" rel="noopener">Termos de Uso</a> e a <a class="text-link underline" href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
-                </label>
-                @error('terms')
-                    <p class="border-l-4 border-danger pl-2 text-sm font-semibold">{{ $message }}</p>
-                @enderror
-                <label class="flex cursor-pointer items-start gap-3">
-                    <input type="checkbox" name="marketing_opt_in" value="1" class="mt-1 size-5 shrink-0 accent-primary" @checked(old('marketing_opt_in'))>
-                    <span>Quero receber novidades e comunicações de marketing (opcional).</span>
-                </label>
-            </div>
+            <x-lgpd.signup-consents />
 
             <x-ui.button type="submit" class="w-full" x-bind:disabled="sending">
                 <span x-text="sending ? 'Criando…' : 'Criar minha loja'">Criar minha loja</span>

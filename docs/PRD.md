@@ -23,3 +23,8 @@ Citados até agora (pelas rotas reservadas na T001): cliente final, loja (painel
 - 5 perfis: painel-dev, dono da loja, equipe, entregador e cliente final.
 - O lojista cria a própria loja em `/criar-loja` (18 anos ou mais), com período `trial`.
 - Falta definir: como o dono convida equipe e entregadores, troca entre lojas de quem tem mais de uma, cadastro do cliente final, texto dos Termos e da Política.
+
+## LGPD (T004)
+- Cadastro de lojista e de cliente com aceite registrado; menores de 18 informam o responsável.
+- Marketing sempre opcional, com saída em um clique pelo e-mail.
+- Cookies opcionais só depois do aceite.

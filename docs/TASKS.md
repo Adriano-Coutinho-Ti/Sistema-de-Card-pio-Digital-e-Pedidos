@@ -4,8 +4,8 @@
 |---|---|---|
 | T001 | Fundação: Laravel + MySQL, multi-loja, slugs reservados, erros e logs | Concluída e no ar |
 | T002 | Base visual e componentes de interface | Concluída e no ar |
-| T003 | Cadastro, login, 5 perfis e permissões no servidor | Enviada para a main; falta confirmar na VPS |
-| T004 | Aguardando | — |
+| T003 | Cadastro, login, 5 perfis e permissões no servidor | Publicada; falta conferir o cadastro na VPS, e-mail e painel-dev |
+| T004 | Controles de LGPD: consentimentos, menores, marketing e cookies | Enviada para a main; falta confirmar na VPS |
 | T005 | Aguardando | — |
 
 ## T001
@@ -36,3 +36,13 @@
 - [ ] Implantação confirmada na VPS
 - [ ] Configurar envio de e-mail (SMTP) na VPS
 - [ ] Criar o acesso painel-dev na VPS
+
+## T004
+- [x] Tabela `consent_logs` (só acrescenta)
+- [x] Cadastro de cliente em `/criar-conta`
+- [x] Menor de 18: dados e autorização do responsável
+- [x] Marketing opcional e descadastro por link assinado
+- [x] Banner de cookies com bloqueio prévio e link no rodapé
+- [x] Testes e conferência no navegador
+- [ ] Commit, envio e implantação
+- [ ] Texto definitivo dos Termos e da Política (revisão jurídica)
