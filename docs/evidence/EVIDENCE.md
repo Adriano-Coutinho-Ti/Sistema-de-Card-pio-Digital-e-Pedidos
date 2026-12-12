@@ -6,4 +6,30 @@
 |---|---|
 | Página servida localmente, visualização em celular (375x812) | OK |
 | `docker build` | Não executado: Docker não está instalado nesta máquina |
-| Implantação na VPS | Pendente |
+| Implantação na VPS (build pelo Dockerfile) | OK — usuário confirmou que a página abriu |
+
+## 2026-12-12 — T001 (fundação técnica)
+
+| Verificação | Resultado |
+|---|---|
+| `php artisan test` (MySQL 8.4) | OK — 26 testes, 156 verificações |
+| `php artisan migrate` | OK |
+| `/loja-teste` em modo produção | 404 amigável |
+| `/painel-dev` | 404; o model recusa o slug |
+| Banco fora do ar | 500 genérico; erro completo no log diário |
+| Falha simulada com senha e token | ausentes do log e da resposta (teste automatizado) |
+| Instalação sem pacotes de desenvolvimento e com caches | OK, em cópia local |
+| `composer audit` | nenhum alerta |
+| `docker build` | **Não executado**: sem Docker nesta máquina |
+| Publicação na VPS | Pendente |
+
+### Gate da T001
+Critérios do "Pronto quando" atendidos localmente. Falta: commit no repositório e publicação.
+
+### Preparação automática do banco (MySQL local)
+| Verificação | Resultado |
+|---|---|
+| Criar banco e usuário, duas vezes seguidas | OK |
+| Migrations com o usuário criado | OK |
+| Permissões do usuário | somente o banco dele |
+| Senha de root errada / usuário `root` | recusados com mensagem sem senha |

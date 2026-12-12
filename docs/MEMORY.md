@@ -8,4 +8,11 @@
 4. Usuário está conectando a VPS ao GitHub (branch `main`, caminho `/`, build por Dockerfile). Pendente: token do GitHub no painel (repositório privado) e um Dockerfile no projeto.
 5. Repositório passou a ser público (conferido: acesso sem login responde 200), então o token do GitHub não é necessário.
 6. Criada a página provisória "Em construção" (`site/index.html`), com `Dockerfile` (nginx, porta 80) e `.dockerignore`. Enviada para a `main`.
-7. Próximo passo: usuário implanta no painel da VPS; receber a Task 1.
+7. Usuário implantou na VPS e confirmou que a página abriu.
+8. Próximo passo: receber o conteúdo da T001.
+9. Recebida a T001 (fundação técnica). Laravel 13 instalado na raiz; página provisória passou para `resources/views/welcome.blade.php` e o Dockerfile de nginx foi trocado pelo do Laravel.
+10. Implementado e testado: `stores`, slugs reservados, middleware por slug, isolamento por `tenant_id`, erros genéricos e log diário filtrado.
+11. Decisões tomadas pela IA (o usuário pode mudar): loja `cancelled` dá 404; `trial` funciona e é o status padrão; `loja-indisponivel` e `up` somados aos slugs reservados; dados cadastrais opcionais.
+12. Falhas achadas nos testes e corrigidas: valor vazava no log por causa de apóstrofo na mensagem do MySQL; testes podiam usar o banco do ambiente.
+13. Banco na VPS: `codernex_sql-codernex:3306`. Criado `docker/prepare-database.php` para criar banco e usuário na implantação.
+14. T001 enviada para a `main`. Pendente: usuário configurar variáveis, implantar e confirmar. Depois, receber a T002.

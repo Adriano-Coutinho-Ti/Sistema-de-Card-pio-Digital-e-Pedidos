@@ -1,0 +1,54 @@
+<?php
+
+use App\Exceptions\ExceptionLogger;
+use App\Http\Middleware\ResolveStoreBySlug;
+use Illuminate\Auth\AuthenticationException;
+use Illuminate\Foundation\Application;
+use Illuminate\Foundation\Configuration\Exceptions;
+use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Middleware\SubstituteBindings;
+use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
+
+return Application::configure(basePath: dirname(__DIR__))
+    ->withRouting(
+        web: __DIR__.'/../routes/web.php',
+        commands: __DIR__.'/../routes/console.php',
+        health: '/up',
+    )
+    ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->alias(['store' => ResolveStoreBySlug::class]);
+
+        // A loja precisa estar definida antes de o Laravel buscar os models da rota.
+        $middleware->prependToPriorityList(SubstituteBindings::class, ResolveStoreBySlug::class);
+
+        $middleware->trustProxies(at: array_filter(explode(',', (string) env(
+            'TRUSTED_PROXIES', '10.0.0.0/8,172.16.0.0/12,192.168.0.0/16'
+        ))));
+    })
+    ->withExceptions(function (Exceptions $exceptions): void {
+        $exceptions->shouldRenderJsonWhen(
+            fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
+        );
+
+        // stop(): impede o log padrão, que gravaria valores sensíveis sem filtro.
+        $exceptions->report(fn (Throwable $e) => app(ExceptionLogger::class)->log($e))->stop();
+
+        $exceptions->dontFlash(['current_password', 'password', 'password_confirmation', 'senha', 'token']);
+
+        $exceptions->render(function (Throwable $e, Request $request) {
+            if (config('app.debug') || ! ($request->is('api/*') || $request->expectsJson())
+                || $e instanceof ValidationException || $e instanceof AuthenticationException) {
+                return null; // HTML usa resources/views/errors
+            }
+
+            $status = $e instanceof HttpExceptionInterface ? $e->getStatusCode() : 500;
+
+            return response()->json(
+                ['message' => __('errors.'.(in_array($status, [403, 404, 419, 429, 503]) ? $status : 500))],
+                $status,
+                $e instanceof HttpExceptionInterface ? $e->getHeaders() : [],
+            );
+        });
+    })->create();
