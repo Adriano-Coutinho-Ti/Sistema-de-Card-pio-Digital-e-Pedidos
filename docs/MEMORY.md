@@ -16,3 +16,6 @@
 12. Falhas achadas nos testes e corrigidas: valor vazava no log por causa de apóstrofo na mensagem do MySQL; testes podiam usar o banco do ambiente.
 13. Banco na VPS: `codernex_sql-codernex:3306`. Criado `docker/prepare-database.php` para criar banco e usuário na implantação.
 14. T001 enviada para a `main`. Pendente: usuário configurar variáveis, implantar e confirmar. Depois, receber a T002.
+15. Após o envio, o banco `cardapio` não apareceu no phpMyAdmin da VPS. Aguardando o log da implantação. Alternativa: criar o banco por SQL no phpMyAdmin, sem informar a senha do root ao sistema (o servidor MySQL é compartilhado com outros sistemas).
+16. Variáveis cadastradas. Site com erro 500 nas páginas (`/up` ok). Aguardando nova implantação e, se persistir, a linha de erro do log do container. URL: https://sistema-cardapio-sistema-pedidos.tolici.easypanel.host
+17. Novo teste após nova implantação: páginas continuam com erro 500, `/up` ok. Falta a linha de erro do log do container.

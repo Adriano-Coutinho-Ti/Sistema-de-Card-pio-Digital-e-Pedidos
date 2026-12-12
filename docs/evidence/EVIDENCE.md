@@ -21,7 +21,7 @@
 | Instalação sem pacotes de desenvolvimento e com caches | OK, em cópia local |
 | `composer audit` | nenhum alerta |
 | `docker build` | **Não executado**: sem Docker nesta máquina |
-| Publicação na VPS | Pendente |
+| Publicação na VPS | Versão nova no ar (Apache), mas com erro 500 nas páginas |
 
 ### Gate da T001
 Critérios do "Pronto quando" atendidos localmente. Falta: commit no repositório e publicação.
@@ -33,3 +33,15 @@ Critérios do "Pronto quando" atendidos localmente. Falta: commit no repositóri
 | Migrations com o usuário criado | OK |
 | Permissões do usuário | somente o banco dele |
 | Senha de root errada / usuário `root` | recusados com mensagem sem senha |
+
+### Teste do site publicado (2026-12-12)
+| Endereço | Resultado |
+|---|---|
+| `/up` | 200 |
+| `/`, `/loja-teste`, `/painel-dev`, `/loja-indisponivel` | **500** (esperado: 200, 404, 404, 200) |
+| `/.env`, `/docs/MEMORY.md` | 404 (não expostos) |
+| Acesso por `http://` | redireciona para `https://` |
+
+T001 **não** aprovada na VPS até as páginas responderem.
+
+Novo teste após reimplantar: mesmo resultado (500 nas páginas, `/up` 200).
