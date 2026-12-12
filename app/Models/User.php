@@ -2,31 +2,46 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password'])]
-#[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
+    /* is_platform_dev e os aceites ficam de fora: só o sistema grava. */
+    protected $fillable = ['name', 'email', 'phone', 'birth_date', 'password', 'marketing_opt_in'];
+
+    protected $hidden = ['password', 'remember_token', 'parental_consent_document_hash'];
+
+    protected $attributes = ['is_platform_dev' => false, 'marketing_opt_in' => false];
+
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'birth_date' => 'date',
+            'is_platform_dev' => 'boolean',
+            'marketing_opt_in' => 'boolean',
+            'marketing_opt_in_at' => 'datetime',
+            'terms_accepted_at' => 'datetime',
+            'privacy_accepted_at' => 'datetime',
+            'parental_consent_at' => 'datetime',
         ];
+    }
+
+    public function storeLinks(): HasMany
+    {
+        return $this->hasMany(StoreUser::class);
+    }
+
+    public function linkTo(Store $store): ?StoreUser
+    {
+        return $this->storeLinks()->where('store_id', $store->id)->first();
     }
 }

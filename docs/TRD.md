@@ -41,3 +41,10 @@ Servidor `codernex_sql-codernex:3306`. Ao iniciar, `docker/prepare-database.php`
 Criar **volume persistente** em `/var/www/html/storage/logs`; sem ele os logs somem a cada implantação.
 
 **Depois de mudar qualquer variável no painel, implante novamente:** a configuração é guardada em cache quando o contêiner inicia.
+
+## Acesso (T003)
+- Hash: Argon2id (`config/hashing.php`); o PHP da VPS precisa ter suporte (a imagem `php:8.4-apache` tem).
+- E-mail: com `MAIL_MAILER=log` nenhum e-mail é enviado. Configurar `MAIL_MAILER=smtp`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`.
+- `APP_URL` precisa ser o endereço público (usado no link de recuperação).
+- `SESSION_SECURE_COOKIE=true` em produção.
+- Painel-dev: definir `PANEL_DEV_EMAIL` e `PANEL_DEV_PASSWORD`, implantar, e apagar as duas variáveis depois.

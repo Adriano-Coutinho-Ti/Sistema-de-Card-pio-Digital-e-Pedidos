@@ -53,6 +53,15 @@ return [
 
     'channels' => [
 
+        // Acessos negados e tentativas suspeitas.
+        'security' => [
+            'driver' => 'daily',
+            'formatter' => JsonFormatter::class,
+            'path' => storage_path('logs/security.log'),
+            'level' => 'info',
+            'days' => 90,
+        ],
+
         'stack' => [
             'driver' => 'stack',
             'channels' => explode(',', (string) env('LOG_STACK', 'single')),

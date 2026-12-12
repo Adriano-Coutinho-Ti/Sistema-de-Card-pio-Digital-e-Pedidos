@@ -18,6 +18,9 @@
 - Em produção o debug fica desligado.
 - Segredos ficam nas variáveis do servidor, nunca no repositório.
 
+- Nova área da loja sempre com `auth` + `store.role:...`; financeiro e configurações só `owner`.
+- Caminho fixo novo entra antes de `/{slug}` e em `config/reserved_slugs.php`.
+
 ## Textos e processo
 - Textos para o usuário em português, sem detalhe técnico.
 - Testes antes de entregar; documentos de `docs/` atualizados a cada task.
@@ -30,3 +33,13 @@
 - Conteúdo nunca depende de efeito: sem JavaScript ou com movimento reduzido, tudo fica visível.
 - Usar os componentes de `components/ui` antes de criar outro.
 - Páginas de erro continuam independentes do build (`resources/views/layout.blade.php`).
+
+## Ferramentas de design (toda tela nova)
+| Ferramenta | Para quê |
+|---|---|
+| `design-taste-frontend` (taste-skill) | direção visual antes de desenhar |
+| `awesome-design-md` | referência de tipografia, cor, espaçamento, componentes e layout |
+| `web-design-guidelines` | revisão da tela pronta |
+| `playwright-cli` | abrir no navegador, em celular e computador, e conferir |
+
+As regras de identidade da T002 valem acima das referências dessas ferramentas.

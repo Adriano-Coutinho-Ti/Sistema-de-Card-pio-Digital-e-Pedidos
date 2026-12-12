@@ -9,6 +9,20 @@
 | `/up` | Checagem de saúde do servidor |
 | `/guia-visual` | Guia dos componentes (só ambiente local) |
 
+## Acesso (T003)
+| Rota | Quem acessa |
+|---|---|
+| `/entrar`, `/criar-loja`, `/recuperar-senha`, `/recuperar-senha/{token}` | visitante |
+| `/sair` (POST) | logado |
+| `/termos`, `/privacidade` | todos (texto provisório) |
+| `/painel` | dono e equipe |
+| `/painel/financeiro`, `assinatura`, `mercado-pago`, `configuracoes`, `dados-institucionais` | dono |
+| `/entregador` | entregador |
+| `/painel-dev` | painel-dev |
+
+Entrada: valida → confere limite → autentica → nova sessão → guarda `store_id` → leva à área do perfil.
+Cada página da loja: `auth` → `store.role` (loja da sessão + vínculo ativo) → define a loja atual → limpa ao final.
+
 ## Fluxo de `/{slug}`
 1. Slug convertido para minúsculas; inválido ou reservado → 404.
 2. Loja inexistente, excluída ou `cancelled` → 404.

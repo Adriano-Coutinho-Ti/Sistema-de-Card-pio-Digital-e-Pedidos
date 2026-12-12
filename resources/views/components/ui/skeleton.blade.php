@@ -1,6 +1,6 @@
 @props(['variant' => 'list', 'rows' => 4])
 <div data-ui="skeleton-{{ $variant }}" role="status" aria-busy="true" {{ $attributes->class('motion-safe:animate-pulse') }}>
-    <span class="sr-only">Carregando</span>
+    <span class="sr-only">Carregando…</span>
     <div aria-hidden="true">
         @if ($variant === 'page')
             <div class="skeleton mb-4 h-8 w-2/3"></div>

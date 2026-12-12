@@ -17,6 +17,11 @@ if [ "$RUN_MIGRATIONS" = "true" ]; then
     php artisan migrate --force
 fi
 
+if [ -n "$PANEL_DEV_EMAIL" ]; then
+    php artisan painel-dev:criar || echo "[painel-dev] conta nao criada"
+fi
+unset PANEL_DEV_EMAIL PANEL_DEV_PASSWORD
+
 chown -R www-data:www-data storage bootstrap/cache
 
 exec docker-php-entrypoint "$@"

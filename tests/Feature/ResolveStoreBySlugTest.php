@@ -58,9 +58,9 @@ class ResolveStoreBySlugTest extends TestCase
     public function test_slug_reservado_nunca_resolve_mesmo_gravado_direto_no_banco(): void
     {
         DB::table('stores')->insert(['uuid' => (string) Str::uuid(), 'name' => 'Invasora',
-            'slug' => 'painel-dev', 'status' => 'active']);
+            'slug' => 'admin', 'status' => 'active']);
 
-        $this->get('/painel-dev')->assertNotFound();
+        $this->get('/admin')->assertNotFound();
     }
 
     public function test_loja_atual_nao_vaza_para_a_proxima_requisicao(): void

@@ -68,6 +68,13 @@ class DesignSystemTest extends TestCase
         $this->assertStringNotContainsString('<script>alert', $html);
     }
 
+    public function test_excluir_pede_confirmacao(): void
+    {
+        $html = Blade::render('<x-ui.kebab-menu subject="Combo" />');
+
+        $this->assertSame(1, substr_count($html, 'Essa'));
+    }
+
     public function test_nenhum_item_proibido_nas_telas(): void
     {
         $files = [...File::allFiles(resource_path('views')), ...File::allFiles(resource_path('css')),

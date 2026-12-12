@@ -97,9 +97,29 @@ Alpine.data('kebab', (id) => ({
         items[(current + step + items.length) % items.length]?.focus();
     },
 
-    run(action) {
+    run(action, question = null) {
+        if (question && !window.confirm(question)) {
+            this.close();
+            return;
+        }
+
         this.$dispatch('kebab-action', { action, id });
         this.close();
+    },
+}));
+
+/* Prévia do endereço da loja enquanto a pessoa digita. O servidor valida de novo. */
+Alpine.data('slugPreview', (initial = '') => ({
+    slug: initial,
+    edited: initial !== '',
+
+    normalize(text) {
+        return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/, '');
+    },
+
+    follow(name) {
+        if (!this.edited) this.slug = this.normalize(name);
     },
 }));
 

@@ -1,7 +1,10 @@
 <?php
 
 use App\Exceptions\ExceptionLogger;
+use App\Http\Middleware\EnsurePanelDev;
+use App\Http\Middleware\EnsureStoreRole;
 use App\Http\Middleware\ResolveStoreBySlug;
+use App\Support\HomePath;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -18,10 +21,20 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->alias(['store' => ResolveStoreBySlug::class]);
+        $middleware->alias([
+            'store' => ResolveStoreBySlug::class,
+            'store.role' => EnsureStoreRole::class,
+            'panel.dev' => EnsurePanelDev::class,
+        ]);
+
+        $middleware->redirectGuestsTo('/entrar');
+        $middleware->redirectUsersTo(fn (Request $request) => HomePath::for($request, $request->user()));
+        // Trocar a senha derruba as outras sessões da conta.
+        $middleware->authenticateSessions();
 
         // A loja precisa estar definida antes de o Laravel buscar os models da rota.
         $middleware->prependToPriorityList(SubstituteBindings::class, ResolveStoreBySlug::class);
+        $middleware->prependToPriorityList(SubstituteBindings::class, EnsureStoreRole::class);
 
         $middleware->trustProxies(at: array_filter(explode(',', (string) env(
             'TRUSTED_PROXIES', '10.0.0.0/8,172.16.0.0/12,192.168.0.0/16'

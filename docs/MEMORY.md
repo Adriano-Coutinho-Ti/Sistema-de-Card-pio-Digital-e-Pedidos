@@ -25,3 +25,7 @@
 21. T002 recebida e implementada: tokens, layouts, componentes, efeitos e `/guia-visual` (local). Dockerfile ganhou etapa de build com Node.
 22. Decisões da IA: botões em `#C2410C` e `#047857` por contraste; acordeão com `<details>` nativo; páginas de erro sem dependência do build; títulos das páginas públicas provisórias sem números.
 23. T002 enviada para a `main`, com autorização do usuário. Pendente: confirmar o site na VPS. Depois, receber a T003.
+24. T002 conferida no servidor. Aguardando a T003.
+25. Usuário pediu: telas da loja e do painel seguindo taste-skill, web-design-guidelines, awesome-design-md e playwright-cli (já instaladas). Revisados os componentes e aplicados ajustes (sem commit).
+26. T003 recebida e implementada no computador local: usuários, vínculos, middlewares, telas de acesso, painéis mínimos, log de segurança.
+27. Decisões da IA: loja em uso guardada na sessão; loja suspensa só para o dono; 18+ no cadastro de loja; consentimento dos pais só reservado na tabela; seeder sem conta de exemplo; painel-dev criado por variáveis do servidor; `/termos` e `/privacidade` com texto provisório. Aguardando autorização para publicar.

@@ -18,6 +18,7 @@
     --focus: #fdba74;
     --glass: rgb(255 255 255 / 0.08);
     --line: rgb(255 255 255 / 0.16);
+    --field: #64748b;    /* borda de campo: 3:1 sobre o fundo */
     color-scheme: dark;
 }
 
@@ -36,6 +37,7 @@
     --focus: #c2410c;
     --glass: rgb(255 255 255 / 0.72);
     --line: rgb(15 23 42 / 0.14);
+    --field: #64748b;
     color-scheme: light;
 }
 
@@ -64,6 +66,15 @@
     :focus-visible {
         outline: 3px solid var(--focus);
         outline-offset: 2px;
+    }
+
+    h1, h2, h3 {
+        text-wrap: balance;
+    }
+
+    a, button, summary {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
     }
 
     [x-cloak] {
@@ -110,6 +121,26 @@
     .btn-secondary { background: var(--secondary); color: var(--on-action); }
     .btn-danger { background: var(--danger); color: var(--on-action); }
     .btn-ghost { border-color: var(--line); color: var(--text); }
+
+    /* o topo fixo não pode cobrir o campo que recebe o foco */
+    html {
+        scroll-padding-top: 5rem;
+    }
+
+    .field {
+        width: 100%;
+        min-height: 2.75rem;
+        border: 1px solid var(--field);
+        border-radius: 0.75rem;
+        background: var(--panel);
+        padding: 0.5rem 0.75rem;
+        color: var(--text);
+        font-size: 1rem; /* evita o zoom automático no celular */
+    }
+
+    .field[aria-invalid="true"] {
+        border: 2px solid var(--danger);
+    }
 
     .glass {
         position: relative;

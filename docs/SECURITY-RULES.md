@@ -52,3 +52,26 @@
 | Sem scripts ou fontes de terceiros | tudo compilado e servido pelo próprio sistema |
 
 Pendência para a CSP: o Alpine padrão exige `unsafe-eval`; ao ativar a política, avaliar o pacote `@alpinejs/csp`.
+
+## Acesso (T003)
+| Regra | Como está implementada |
+|---|---|
+| Senha nunca em texto | Argon2id (19 MiB, 2 iterações), cast `hashed`; fora do log e da sessão |
+| Senha forte | 8+ com maiúscula, minúscula e número; painel-dev 12+ |
+| Força bruta | 5 falhas por minuto por e-mail e por IP; cadastro e recuperação com 6 envios por minuto por IP |
+| Não revelar contas | mensagem única no login; mesma resposta na recuperação, com envio após a resposta |
+| Papel conferido no servidor | `EnsureStoreRole` lê loja da sessão e vínculo ativo no banco a cada requisição; campos e parâmetros do navegador são ignorados |
+| Equipe sem financeiro e configurações | rotas com `store.role:owner` |
+| Painel da plataforma | `EnsurePanelDev`: só `is_platform_dev === true`, senão 403 |
+| Loja suspensa ou cancelada | suspensa: só o dono entra; cancelada: ninguém |
+| Acesso negado registrado | canal `security` (`storage/logs/security-*.log`, 90 dias), e-mail mascarado, sem senha |
+| Sessão | ID novo ao entrar; destruída ao sair; troca de senha encerra as outras sessões |
+| Link de recuperação | sempre de `APP_URL`, vale 60 minutos e um único uso |
+| Sem conta padrão | o seeder não cria usuários; painel-dev só por variáveis do servidor (`painel-dev:criar`) |
+
+### Limites conhecidos do acesso
+- Sem confirmação de e-mail: alguém pode se cadastrar com o e-mail de outra pessoa (ela recupera a conta pela redefinição de senha, mas a loja criada continua ligada à conta).
+- O cadastro informa quando o e-mail já existe.
+- Quem souber o e-mail de alguém pode bloquear o login dele por 1 minuto de cada vez.
+- Ainda não há segundo fator no painel-dev.
+- `SESSION_SECURE_COOKIE` precisa estar `true` na VPS.

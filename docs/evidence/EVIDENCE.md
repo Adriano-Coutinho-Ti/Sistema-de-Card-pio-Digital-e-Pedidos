@@ -77,3 +77,25 @@ Conferência final após nova implantação: `/diagnostico.php` 404; `/`, `/up` 
 | `docker build` | **Não executado**: sem Docker nesta máquina |
 
 Defeito achado no teste e corrigido: o foco não entrava no menu de três pontos nem na lista de seleção.
+
+Site publicado: CSS e JavaScript carregam (200); `/`, `/up`, `/loja-indisponivel` 200; `/loja-teste`, `/painel-dev`, `/guia-visual` 404. **Gate da T002: aprovado**, com os itens não verificados acima.
+
+## 2026-12-12 — Revisão de design dos componentes
+| Verificação | Resultado |
+|---|---|
+| Telas abertas com `playwright-cli` (390px e 1280px) | OK |
+| Efeito magnético e foco de luz | OK (verificados agora) |
+| Movimento reduzido simulado | tudo visível |
+| Diretrizes da Vercel: cor do navegador, toque, títulos, algarismos, "Carregando…", confirmação ao excluir | corrigidos |
+| `design-taste-frontend` e `awesome-design-md` | a aplicar nas telas da loja e do painel, que ainda não existem |
+
+## 2026-12-12 — T003 (acesso e perfis)
+- Testes escritos antes do código: 20 novos falharam, depois passaram.
+- `php artisan test`: 56 aprovados, 500 verificações. `pint`, `npm run build` e `composer audit` sem problemas.
+- MySQL local: senhas dos 5 perfis gravadas como `$argon2id$v=19$m=19456,t=2,p=1$...`.
+- Navegador (playwright-cli), 5 perfis: cada um caiu na sua área; equipe recebeu 403 nas 5 rotas de dono; usuário comum e dono receberam 403 em `/painel-dev`.
+- Telas em 375, 390, 1024 e 1280 px sem rolagem lateral; login com erro mostra campo marcado e toast.
+- Nenhuma rota com `admin`; senhas de teste não aparecem no log de segurança.
+- Dados de teste removidos do banco local.
+- Revisão com as Web Interface Guidelines (Vercel): corrigidos o foco no primeiro campo com erro e o topo fixo sobre o campo em foco; teste novo (57 no total).
+- Não verificado: `docker build`, envio real de e-mail, VPS.

@@ -17,7 +17,36 @@
 | `created_at`, `updated_at`, `deleted_at` | timestamp | exclusão lógica |
 
 ## Tabelas padrão do Laravel
-`users`, `password_reset_tokens`, `sessions`, `cache`, `jobs` e afins. `users` ainda não está ligada a lojas; isso será definido junto com o login.
+`password_reset_tokens`, `sessions`, `cache`, `jobs` e afins.
+
+## `users`
+| Campo | Tipo | Observação |
+|---|---|---|
+| `id`, `name` | bigint, string | |
+| `email` | string | único, gravado em minúsculas |
+| `phone` | string(20) | só dígitos |
+| `birth_date` | date | opcional na tabela; obrigatória e 18+ no cadastro de loja |
+| `password` | string | hash Argon2id |
+| `is_platform_dev` | boolean | padrão falso; só o comando do servidor marca |
+| `marketing_opt_in`, `marketing_opt_in_at` | boolean, timestamp | aceite opcional e separado |
+| `terms_accepted_at`, `privacy_accepted_at` | timestamp | |
+| `parental_consent_name`, `parental_consent_document_hash`, `parental_consent_at` | | reservados, ainda sem uso |
+
+## `store_users`
+| Campo | Tipo | Observação |
+|---|---|---|
+| `store_id`, `user_id` | chaves estrangeiras | par único |
+| `role` | enum | `owner`, `staff`, `courier` |
+| `is_active` | boolean | padrão verdadeiro |
+
+## Os 5 perfis
+| Perfil | Como é identificado |
+|---|---|
+| Painel-dev | `users.is_platform_dev` |
+| Dono | vínculo `owner` |
+| Equipe | vínculo `staff` |
+| Entregador | vínculo `courier` |
+| Cliente final | usuário sem vínculo (o cadastro de cliente virá com o pedido) |
 
 ## Relacionamentos
 Toda tabela futura de loja: `tenant_id` → `stores.id`, com índice e chave estrangeira.

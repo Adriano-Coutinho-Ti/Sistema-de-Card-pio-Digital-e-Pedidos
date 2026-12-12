@@ -37,3 +37,10 @@ Fonte: a do sistema do aparelho.
 **Layouts:** `layouts.app` (público) e `layouts.panel` (painel).
 
 **Guia visual:** `/guia-visual`, somente no ambiente local.
+
+## Telas de acesso (T003)
+- Cartão de vidro centralizado, uma coluna; componentes `auth-card` e `field` (rótulo, dica, erro ligado ao campo).
+- Erro no campo (borda e texto) e aviso em toast.
+- Cadastro em dois grupos (responsável e loja), com prévia do endereço enquanto digita.
+- Botão mostra "Entrando…"/"Criando…" e bloqueia envio duplo.
+- Painéis: tema claro, menu conforme o papel, botão "Sair" sempre visível.

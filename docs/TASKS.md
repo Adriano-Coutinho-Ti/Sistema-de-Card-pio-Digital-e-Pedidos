@@ -3,8 +3,8 @@
 | Task | Conteúdo | Situação |
 |---|---|---|
 | T001 | Fundação: Laravel + MySQL, multi-loja, slugs reservados, erros e logs | Concluída e no ar |
-| T002 | Base visual e componentes de interface | Concluída localmente; falta publicar |
-| T003 | Aguardando | — |
+| T002 | Base visual e componentes de interface | Concluída e no ar |
+| T003 | Cadastro, login, 5 perfis e permissões no servidor | Enviada para a main; falta confirmar na VPS |
 | T004 | Aguardando | — |
 | T005 | Aguardando | — |
 
@@ -23,4 +23,16 @@
 - [x] Layouts e componentes
 - [x] Efeitos (foco de luz, escala, magnético, revelar ao rolar, parallax)
 - [x] Guia visual local e testes
-- [ ] Publicação na VPS
+- [x] Publicação na VPS
+
+## T003
+- [x] Campos novos em `users` e tabela `store_users`
+- [x] Senhas em Argon2id
+- [x] Middlewares `panel.dev` e `store.role`
+- [x] Telas `/entrar`, `/criar-loja`, `/recuperar-senha` e nova senha
+- [x] Limite de tentativas, log de segurança e testes
+- [x] Conferência no navegador com os 5 perfis
+- [x] Commit e envio ao GitHub
+- [ ] Implantação confirmada na VPS
+- [ ] Configurar envio de e-mail (SMTP) na VPS
+- [ ] Criar o acesso painel-dev na VPS

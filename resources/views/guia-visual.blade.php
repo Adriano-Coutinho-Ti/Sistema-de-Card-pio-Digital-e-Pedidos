@@ -33,7 +33,7 @@
                 <li class="flex items-center justify-between gap-4 p-4">
                     <div>
                         <p class="font-semibold">{{ $name }}</p>
-                        <p class="text-sm text-muted">{{ $price }}</p>
+                        <p class="text-sm text-muted tabular-nums">{{ $price }}</p>
                     </div>
                     <x-ui.kebab-menu :subject="$name" :id="$loop->iteration" />
                 </li>
