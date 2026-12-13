@@ -10,11 +10,12 @@ use App\Support\SecurityLog;
 use App\Tenancy\CurrentStore;
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Uso: store.role:owner ou store.role:owner,staff (sempre depois de "auth").
- * A loja vem da sessão e o papel é lido do banco a cada requisição; nada do navegador é considerado.
+ * A loja vem do endereço ou da sessão e o papel é lido do banco a cada requisição; nada do navegador é considerado.
  */
 class EnsureStoreRole
 {
@@ -24,7 +25,12 @@ class EnsureStoreRole
     {
         $this->current->clear();
 
-        $store = Store::find($request->session()->get('store_id'));
+        // Nas rotas /painel/{slug} a loja é a do endereço; nas demais, a da sessão.
+        // Nos dois casos o vínculo é conferido no banco.
+        $slug = $request->route('slug');
+        $store = $slug !== null
+            ? Store::where('slug', Str::lower($slug))->first()
+            : Store::find($request->session()->get('store_id'));
         $link = $store === null || $request->user() === null ? null : StoreUser::where('store_id', $store->id)
             ->where('user_id', $request->user()->id)->where('is_active', true)->first();
 
@@ -38,6 +44,11 @@ class EnsureStoreRole
                 'store_id' => $store?->id, 'role' => $link?->role->value,
             ]);
             abort(403);
+        }
+
+        if ($slug !== null) {
+            $request->session()->put('store_id', $store->id);
+            $request->route()->forgetParameter('slug');
         }
 
         $this->current->set($store);

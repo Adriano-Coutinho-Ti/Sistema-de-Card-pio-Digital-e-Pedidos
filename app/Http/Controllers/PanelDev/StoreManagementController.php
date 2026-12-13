@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\Store;
 use App\Models\StoreUser;
+use App\Rules\ValidCnpj;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -38,6 +39,7 @@ class StoreManagementController extends Controller
     public function show(Store $store): View
     {
         return view('panel-dev.store', [
+            'cnpj' => ValidCnpj::format($store->cnpj),
             'store' => $store,
             'owners' => StoreUser::with('user')->where('store_id', $store->id)->where('role', UserRole::Owner)->get(),
             'history' => AuditLog::with('user')->where('store_id', $store->id)->latest('id')->limit(20)->get(),
@@ -104,7 +106,7 @@ class StoreManagementController extends Controller
 
         if ($search !== '') {
             $like = '%'.addcslashes($search, '%_\\').'%';
-            $digits = preg_match('#^[\d./\- ]+$#', $search) ? preg_replace('/\D+/', '', $search) : '';
+            $digits = preg_match('#^[0-9A-Za-z./\- ]+$#', $search) ? preg_replace('/[^0-9A-Za-z]+/', '', $search) : '';
 
             $query->where(function ($where) use ($like, $digits) {
                 $where->where('name', 'like', $like)->orWhere('slug', 'like', $like);

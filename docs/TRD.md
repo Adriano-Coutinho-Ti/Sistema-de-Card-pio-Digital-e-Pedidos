@@ -53,3 +53,7 @@ Criar **volume persistente** em `/var/www/html/storage/logs`; sem ele os logs so
 - `LGPD_IP_SALT` (opcional): sal do hash de IP; sem ele usa a `APP_KEY`.
 - Novo rastreador: acrescentar em `config/lgpd.php` > `scripts`, nunca direto no layout.
 - Novo e-mail: estender `emails.layouts.base` e passar `unsubscribeUrl`.
+
+## Arquivos enviados (T006)
+- Logos e banners ficam em `storage/app/public` e são servidos por `public/storage` (`storage:link` na inicialização).
+- **Na VPS, montar um volume em `/var/www/html/storage/app/public`.**

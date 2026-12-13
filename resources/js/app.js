@@ -268,6 +268,44 @@ Alpine.data('storeList', (fetchOnStart = true) => ({
     },
 }));
 
+/* Equipe da loja: carrega a lista com esqueleto e executa as ações do menu. */
+Alpine.data('teamList', (fetchOnStart, base) => ({
+    loading: fetchOnStart,
+
+    async init() {
+        if (!fetchOnStart) return;
+
+        const response = await fetch(window.location.href, {
+            headers: { 'X-Requested-With': 'XMLHttpRequest', Accept: 'text/html' },
+        }).catch(() => null);
+
+        if (response?.redirected) {
+            window.location.reload();
+            return;
+        }
+
+        if (response?.ok) {
+            this.$refs.results.innerHTML = await response.text();
+        } else {
+            this.$refs.results.textContent = 'Não foi possível carregar a lista. Recarregue a página.';
+        }
+
+        this.loading = false;
+    },
+
+    act({ action, id }) {
+        if (action === 'edit') {
+            window.location.href = `${base}/${id}/editar`;
+            return;
+        }
+
+        const form = action === 'password' ? this.$refs.passwordForm : this.$refs.accessForm;
+        form.action = action === 'password' ? `${base}/${id}/senha` : `${base}/${id}/acesso`;
+        if (action !== 'password') form.elements.active.value = action === 'enable' ? '1' : '0';
+        form.submit();
+    },
+}));
+
 Alpine.plugin(focus);
 window.Alpine = Alpine;
 window.notify = (type, message) => window.dispatchEvent(new CustomEvent('notify', { detail: { type, message } }));

@@ -35,3 +35,5 @@
 31. T004 enviada para a `main` com autorização do usuário e conferida no servidor. Pendente: usuário escolher os cookies no site para confirmar a gravação. Depois, receber a T005.
 32. Usuário confirmou a gravação dos cookies na VPS.
 33. T005 recebida e implementada no computador local. Decisões: status `overdue` criado (sem cobrança, nada o marca ainda); auditoria em tabela, pois o log em arquivo se perde na implantação; indicadores de receita e volume zerados até existirem cobranças e pedidos; visitante em `/painel-dev` agora vai para o login. Aguardando autorização para publicar.
+34. T005 enviada para a `main` com autorização do usuário e conferida no servidor. As 5 tasks iniciais foram entregues. Pendentes: acesso painel-dev na VPS, SMTP, textos legais, segundo fator no painel-dev.
+35. T006 recebida e implementada no computador local. Decisões: conta existente não é reaproveitada; primeiro acesso obriga senha própria e aceites; `/painel/configuracoes` redireciona; loja ganha cor, horários e status manual. Aguardando autorização para publicar.

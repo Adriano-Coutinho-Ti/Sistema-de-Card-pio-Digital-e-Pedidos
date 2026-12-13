@@ -2,6 +2,7 @@
 
 use App\Exceptions\ExceptionLogger;
 use App\Http\Middleware\EnsurePanelDev;
+use App\Http\Middleware\EnsurePasswordChanged;
 use App\Http\Middleware\EnsureStoreRole;
 use App\Http\Middleware\ResolveStoreBySlug;
 use App\Support\HomePath;
@@ -27,6 +28,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'panel.dev' => EnsurePanelDev::class,
         ]);
 
+        $middleware->web(append: [EnsurePasswordChanged::class]);
         $middleware->redirectGuestsTo('/entrar');
         $middleware->redirectUsersTo(fn (Request $request) => HomePath::for($request, $request->user()));
         // Trocar a senha derruba as outras sessões da conta.

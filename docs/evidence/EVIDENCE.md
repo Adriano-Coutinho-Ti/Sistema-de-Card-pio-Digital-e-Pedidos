@@ -125,3 +125,14 @@ Site publicado: CSS e JavaScript carregam (200); `/`, `/up`, `/loja-indisponivel
 - MySQL local: valores de `platform_settings` criptografados; `audit_logs` com as alterações.
 - 375 px sem rolagem lateral nas quatro telas. Nenhuma rota com `admin`. Dados de teste removidos.
 - Não verificado: Evolution API real, VPS.
+
+## 2026-12-12 — T005 publicada (commit 727929b)
+- VPS: páginas públicas 200; `/painel-dev` e subrotas sem login redirecionam para `/entrar`; `/admin` e `/.env` 404.
+- Não verificado: migrations novas no banco da VPS (só o acesso painel-dev confirma) e Evolution API real.
+
+## 2026-12-13 — T006 (painel da loja)
+- Testes antes do código: 16 falharam, depois passaram. `php artisan test`: 101 aprovados.
+- Navegador: CNPJ inválido mantém os dados e foca o campo; salvar mostra "Configurações da loja atualizadas com sucesso."; roxo recusado; horários e pausa salvos; atendente e entregador cadastrados; acesso desativado; senha temporária some ao recarregar.
+- Atendente: primeiro acesso, depois 403 em configurações e equipe.
+- Vitrine e página legal mostram os dados da loja. 375 px sem rolagem lateral. Dados de teste removidos.
+- Não verificado: VPS, `docker build`, volume de imagens.

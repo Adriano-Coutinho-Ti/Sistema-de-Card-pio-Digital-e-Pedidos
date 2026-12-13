@@ -34,3 +34,8 @@ Citados até agora (pelas rotas reservadas na T001): cliente final, loja (painel
 - Loja suspensa sai do ar; reativada volta ao status anterior.
 - Planos mostram valor, ciclo, teste, arrependimento de 7 dias e a taxa por pedido.
 - Falta definir: cobrança das assinaturas (que marcará inadimplentes) e ligação da loja a um plano.
+
+## Loja (T006)
+- O lojista mantém identidade, dados legais, horários e equipe; os dados legais aparecem na vitrine.
+- Funções: atendente, caixa, cozinha e entregador.
+- Ainda não definido: diferença de permissões entre atendente, caixa e cozinha; convite para quem já tem conta.

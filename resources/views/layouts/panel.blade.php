@@ -8,7 +8,7 @@
     <title>@yield('title') — {{ config('app.name') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen overflow-x-clip font-sans antialiased">
+<body class="min-h-screen overflow-x-clip font-sans antialiased" @hasSection('task') data-task="@yield('task')" @endif>
     <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
 
     <x-ui.navbar :links="$links ?? []" />

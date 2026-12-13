@@ -1,6 +1,11 @@
 <?php
 
 return [
+    'image' => 'Envie uma imagem.',
+    'mimes' => 'Envie uma imagem JPG, PNG ou WebP.',
+    'uploaded' => 'Não foi possível receber o arquivo. O limite é de 2 MB.',
+    'array' => 'O campo :attribute é inválido.',
+    'size' => ['array' => 'Informe os sete dias da semana.'],
     'between' => ['numeric' => 'O campo :attribute precisa ficar entre :min e :max.'],
     'boolean' => 'O campo :attribute é inválido.',
     'decimal' => 'Use no máximo duas casas decimais em :attribute.',
@@ -13,7 +18,8 @@ return [
     'before_or_equal' => 'É preciso ter 18 anos ou mais para criar uma loja.',
     'date' => 'Informe uma data válida.',
     'email' => 'Informe um e-mail válido.',
-    'max' => ['string' => 'O campo :attribute aceita no máximo :max caracteres.'],
+    'max' => ['string' => 'O campo :attribute aceita no máximo :max caracteres.',
+        'file' => 'O arquivo pode ter no máximo 2 MB.'],
     'min' => ['string' => 'O campo :attribute precisa de pelo menos :min caracteres.'],
     'password' => [
         'mixed' => 'A senha precisa ter letra maiúscula e minúscula.',
@@ -24,7 +30,10 @@ return [
     'string' => 'O campo :attribute é inválido.',
     'unique' => 'Este :attribute já está em uso.',
     'attributes' => [
-        'name' => 'nome', 'price_monthly' => 'valor mensal', 'billing_cycle_days' => 'ciclo em dias',
+        'name' => 'nome', 'slogan' => 'slogan', 'legal_name' => 'razão social', 'cnpj' => 'CNPJ', 'zip_code' => 'CEP',
+        'street' => 'rua', 'street_number' => 'número', 'district' => 'bairro', 'city' => 'cidade', 'state' => 'UF',
+        'privacy_email' => 'e-mail de privacidade', 'abuse_email' => 'e-mail de denúncias',
+        'support_phone' => 'telefone de suporte', 'function' => 'função', 'price_monthly' => 'valor mensal', 'billing_cycle_days' => 'ciclo em dias',
         'trial_days' => 'dias de teste', 'max_products' => 'limite de produtos', 'description' => 'descrição',
         'evolution_url' => 'endereço da Evolution API', 'n8n_webhook_url' => 'endereço do n8n', 'email' => 'e-mail', 'phone' => 'telefone', 'birth_date' => 'data de nascimento',
         'password' => 'senha', 'store_name' => 'nome da loja', 'slug' => 'endereço da loja',

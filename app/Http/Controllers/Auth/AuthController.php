@@ -177,7 +177,11 @@ class AuthController extends Controller
         ]);
 
         $status = Password::reset($data, function (User $user, string $password) {
-            $user->forceFill(['password' => $password, 'remember_token' => Str::random(60)])->save();
+            // Quem recebeu o link provou ser dono do e-mail: nenhuma loja redefine mais esta senha.
+            // Sem os aceites registrados, o primeiro acesso continua obrigatório.
+            $user->forceFill(['password' => $password, 'remember_token' => Str::random(60),
+                'must_change_password' => $user->terms_accepted_at === null && $user->must_change_password])->save();
+            StoreUser::where('user_id', $user->id)->update(['created_account' => false]);
 
             if (config('session.driver') === 'database') {
                 DB::table(config('session.table', 'sessions'))->where('user_id', $user->id)->delete();

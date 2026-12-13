@@ -6,7 +6,8 @@
 | T002 | Base visual e componentes de interface | Concluída e no ar |
 | T003 | Cadastro, login, 5 perfis e permissões no servidor | Publicada; falta conferir o cadastro na VPS, e-mail e painel-dev |
 | T004 | Controles de LGPD: consentimentos, menores, marketing e cookies | Publicada; falta conferir a gravação do consentimento na VPS |
-| T005 | Painel-dev: lojas, taxas, planos e integrações | Enviada para a main; falta confirmar na VPS |
+| T006 | Configurações da loja, dados legais, horários e equipe | Enviada para a main; falta confirmar na VPS |
+| T005 | Painel-dev: lojas, taxas, planos e integrações | Publicada; falta o acesso painel-dev na VPS |
 
 ## T001
 - [x] Projeto Laravel e migrations base
@@ -53,5 +54,15 @@
 - [x] Planos (criar, editar, excluir)
 - [x] Integrações criptografadas e teste da Evolution API
 - [x] Auditoria, testes e conferência no navegador
-- [ ] Commit, envio e implantação
+- [x] Commit, envio e implantação
 - [ ] Criar o acesso painel-dev na VPS e cadastrar as credenciais reais
+
+## T006
+- [x] `store_hours`, novos campos da loja e da equipe
+- [x] Validação de CNPJ (numérico e alfanumérico) e de cor
+- [x] `/painel/{slug}/configuracoes` e `/equipe`, só para o dono
+- [x] Primeiro acesso com senha temporária e aceites da LGPD
+- [x] Dados legais na vitrine e em `/{slug}/privacidade`
+- [x] Testes e conferência no navegador
+- [ ] Commit, envio e implantação
+- [ ] Volume em `/var/www/html/storage/app/public` na VPS

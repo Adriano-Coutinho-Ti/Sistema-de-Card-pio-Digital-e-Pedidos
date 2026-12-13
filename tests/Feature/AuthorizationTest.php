@@ -65,7 +65,8 @@ class AuthorizationTest extends TestCase
         $dono = $this->membro(UserRole::Owner);
 
         foreach (['/painel', ...self::RESTRITAS] as $url) {
-            $this->como($dono)->get($url)->assertOk();
+            $resposta = $this->como($dono)->get($url);
+            in_array($url, ['/painel/configuracoes', '/painel/dados-institucionais']) ? $resposta->assertRedirect('/painel/loja-a/configuracoes') : $resposta->assertOk();
         }
     }
 

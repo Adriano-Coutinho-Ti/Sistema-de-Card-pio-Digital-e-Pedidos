@@ -8,7 +8,9 @@
 @section('content')
     @php
         $suspended = $store->status === \App\Enums\StoreStatus::Suspended;
-        $actions = ['store.fee' => 'Taxa alterada', 'store.suspend' => 'Loja suspensa', 'store.reactivate' => 'Loja reativada'];
+        $actions = ['store.fee' => 'Taxa alterada', 'store.suspend' => 'Loja suspensa', 'store.reactivate' => 'Loja reativada',
+            'store.settings' => 'Dados alterados pela loja', 'team.create' => 'Pessoa cadastrada na equipe', 'team.update' => 'Função alterada',
+            'team.access' => 'Acesso ativado ou desativado', 'team.password' => 'Senha temporária gerada'];
     @endphp
     <h1 class="mb-4 text-2xl font-bold break-words sm:text-3xl">{{ $store->name }}</h1>
 
@@ -18,7 +20,7 @@
             <dl class="grid gap-x-4 gap-y-2 sm:grid-cols-[auto_1fr]">
                 <dt class="text-muted">Endereço</dt><dd class="break-all">/{{ $store->slug }}</dd>
                 <dt class="text-muted">Razão social</dt><dd>{{ $store->legal_name ?? 'não informada' }}</dd>
-                <dt class="text-muted">CNPJ</dt><dd>{{ $store->cnpj ?? 'não informado' }}</dd>
+                <dt class="text-muted">CNPJ</dt><dd>{{ $cnpj ?? 'não informado' }}</dd>
                 <dt class="text-muted">Status</dt><dd>{{ $store->status->label() }}</dd>
                 <dt class="text-muted">Cadastro</dt><dd>{{ $store->created_at->format('d/m/Y H:i') }}</dd>
                 @foreach ($owners as $owner)

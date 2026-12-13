@@ -42,6 +42,16 @@ O banner e o rodapé estão nos layouts. A escolha fica no cookie `consentimento
 
 A lista de lojas abre com esqueleto e busca a tabela no mesmo endereço.
 
+## Painel da loja (T006)
+| Rota | Função |
+|---|---|
+| `/painel/{slug}/configuracoes` (+ `identidade`, `legal`, `horarios`, `recebimento`) | dados da loja |
+| `/painel/{slug}/equipe` | equipe e entregadores |
+| `/primeiro-acesso` | troca da senha temporária |
+| `/{slug}/privacidade` | dados legais da loja |
+
+`/painel/configuracoes` e `/painel/dados-institucionais` redirecionam para a tela nova.
+
 ## Fluxo de `/{slug}`
 1. Slug convertido para minúsculas; inválido ou reservado → 404.
 2. Loja inexistente, excluída ou `cancelled` → 404.

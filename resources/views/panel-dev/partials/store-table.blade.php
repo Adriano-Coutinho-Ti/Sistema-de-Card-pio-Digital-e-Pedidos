@@ -30,7 +30,7 @@
                         <span class="block font-semibold break-words">{{ $store->name }}</span>
                         <span class="block text-sm break-all text-muted">/{{ $store->slug }}</span>
                     </td>
-                    <td class="p-3 text-sm tabular-nums max-md:col-start-1 max-md:p-0"><span class="text-muted md:hidden">CNPJ: </span>{{ $store->cnpj ?? 'não informado' }}</td>
+                    <td class="p-3 text-sm tabular-nums max-md:col-start-1 max-md:p-0"><span class="text-muted md:hidden">CNPJ: </span>{{ \App\Rules\ValidCnpj::format($store->cnpj) ?? 'não informado' }}</td>
                     <td class="p-3 text-sm max-md:col-start-1 max-md:p-0">{{ $store->status->label() }}</td>
                     <td class="p-3 text-right tabular-nums max-md:col-start-1 max-md:p-0 max-md:text-left"><span class="text-muted md:hidden">Taxa: </span>{{ number_format((float) $store->marketplace_fee_percent, 2, ',', '.') }}%</td>
                     <td class="p-3 text-right max-md:col-start-2 max-md:row-span-4 max-md:row-start-1 max-md:p-0">

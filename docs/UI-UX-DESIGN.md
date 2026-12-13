@@ -55,3 +55,8 @@ Fonte: a do sistema do aparelho.
 - Indicadores compactos (2 colunas no celular, 4 no computador) e bloco assimétrico abaixo.
 - Tabela vira lista no celular; ações no menu de três pontos, com confirmação para suspender.
 - Integrações em acordeão.
+
+## Painel da loja (T006)
+- Três blocos em acordeão com cartões de vidro; o bloco com erro abre sozinho.
+- Equipe: lista com menu de três pontos e formulário ao lado.
+- Vitrine: banner, logo, situação (aberta ou fechada), horários e dados legais.

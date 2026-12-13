@@ -9,11 +9,14 @@ use InvalidArgumentException;
 
 class StoreUser extends Model
 {
+    /** Funções que o dono pode dar. */
+    public const FUNCTIONS = ['attendant' => 'Atendente', 'cashier' => 'Caixa', 'kitchen' => 'Cozinha', 'courier' => 'Entregador'];
+
     protected $guarded = ['*'];
 
     protected function casts(): array
     {
-        return ['role' => UserRole::class, 'is_active' => 'boolean'];
+        return ['role' => UserRole::class, 'is_active' => 'boolean', 'created_account' => 'boolean'];
     }
 
     /** Único caminho para dar acesso a uma loja. */
@@ -27,6 +30,16 @@ class StoreUser extends Model
         $link->forceFill(['store_id' => $store->id, 'user_id' => $user->id, 'role' => $role, 'is_active' => $active])->save();
 
         return $link;
+    }
+
+    public function functionKey(): ?string
+    {
+        return $this->role === UserRole::Courier ? 'courier' : $this->position;
+    }
+
+    public function functionLabel(): string
+    {
+        return $this->role === UserRole::Owner ? 'Dono' : (self::FUNCTIONS[$this->functionKey()] ?? 'Equipe');
     }
 
     public function store(): BelongsTo

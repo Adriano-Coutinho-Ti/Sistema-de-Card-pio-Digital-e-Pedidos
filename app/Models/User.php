@@ -18,7 +18,7 @@ class User extends Authenticatable
 
     protected $hidden = ['password', 'remember_token', 'parental_consent_document_hash', 'marketing_unsubscribe_token'];
 
-    protected $attributes = ['is_platform_dev' => false, 'marketing_opt_in' => false];
+    protected $attributes = ['is_platform_dev' => false, 'marketing_opt_in' => false, 'must_change_password' => false];
 
     protected function casts(): array
     {
@@ -27,6 +27,7 @@ class User extends Authenticatable
             'password' => 'hashed',
             'birth_date' => 'date',
             'is_platform_dev' => 'boolean',
+            'must_change_password' => 'boolean',
             'marketing_opt_in' => 'boolean',
             'marketing_opt_in_at' => 'datetime',
             'terms_accepted_at' => 'datetime',

@@ -1,11 +1,14 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Auth\FirstAccessController;
 use App\Http\Controllers\PanelDev\DashboardController;
 use App\Http\Controllers\PanelDev\IntegrationSettingsController;
 use App\Http\Controllers\PanelDev\PlanController;
 use App\Http\Controllers\PanelDev\StoreManagementController;
 use App\Http\Controllers\PrivacyPreferenceController;
+use App\Http\Controllers\StorePanel\StoreSettingsController;
+use App\Http\Controllers\StorePanel\StoreTeamController;
 use App\Support\PanelMenu;
 use App\Tenancy\CurrentStore;
 use Illuminate\Http\Request;
@@ -90,7 +93,7 @@ Route::middleware('auth')->group(function () {
         'title' => $title,
         'store' => $current->get(),
         'home' => $request->is('entregador') ? '/entregador' : '/painel',
-        'links' => PanelMenu::for($request->attributes->get('store_link')->role),
+        'links' => PanelMenu::for($request->attributes->get('store_link')->role, $current->get()),
     ]);
 
     Route::middleware('store.role:owner,staff')->get('/painel', $panel('Início'));
@@ -100,10 +103,39 @@ Route::middleware('auth')->group(function () {
         foreach (PanelMenu::OWNER_ONLY as $path => $title) {
             Route::get($path, $panel($title));
         }
+
+        // Endereços antigos: levam à tela de configurações da loja em uso.
+        foreach (['configuracoes', 'dados-institucionais'] as $path) {
+            Route::get($path, fn (CurrentStore $current) => redirect('/painel/'.$current->get()->slug.'/configuracoes'));
+        }
     });
+});
+
+// Painel da loja: só o dono. A loja do endereço é conferida com o vínculo no banco.
+Route::middleware(['auth', 'store.role:owner'])->prefix('painel/{slug}')->where(['slug' => '[A-Za-z0-9\-]+'])->group(function () {
+    Route::get('/configuracoes', [StoreSettingsController::class, 'index']);
+    Route::match(['post', 'patch'], '/configuracoes/identidade', [StoreSettingsController::class, 'identity']);
+    Route::patch('/configuracoes/legal', [StoreSettingsController::class, 'legal']);
+    Route::patch('/configuracoes/horarios', [StoreSettingsController::class, 'hours']);
+    Route::patch('/configuracoes/recebimento', [StoreSettingsController::class, 'ordering']);
+
+    Route::get('/equipe', [StoreTeamController::class, 'index']);
+    Route::post('/equipe', [StoreTeamController::class, 'store'])->middleware('throttle:20,1,equipe');
+    Route::get('/equipe/{member}/editar', [StoreTeamController::class, 'edit'])->whereNumber('member');
+    Route::patch('/equipe/{member}', [StoreTeamController::class, 'update'])->whereNumber('member');
+    Route::patch('/equipe/{member}/acesso', [StoreTeamController::class, 'access'])->whereNumber('member');
+    Route::post('/equipe/{member}/senha', [StoreTeamController::class, 'resetPassword'])
+        ->whereNumber('member')->middleware('throttle:20,1,equipe-senha');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::get('/primeiro-acesso', [FirstAccessController::class, 'show']);
+    Route::post('/primeiro-acesso', [FirstAccessController::class, 'store'])->middleware('throttle:10,1,primeiro-acesso');
 });
 
 Route::middleware('store')->prefix('{slug}')->where(['slug' => '[A-Za-z0-9\-]+'])->group(function () {
     Route::get('/', fn (CurrentStore $current) => view('stores.show', ['store' => $current->get()]))
         ->name('store.show');
+    Route::get('/privacidade', fn (CurrentStore $current) => view('stores.privacy', ['store' => $current->get()]))
+        ->name('store.privacy');
 });

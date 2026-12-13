@@ -111,3 +111,20 @@ Pendência para a CSP: o Alpine padrão exige `unsafe-eval`; ao ativar a políti
 ### Limites conhecidos (painel)
 - Ainda sem segundo fator no painel-dev, que agora controla credenciais e taxas. É a próxima proteção recomendada.
 - Perder ou trocar a `APP_KEY` obriga a cadastrar as credenciais de novo. Guardar uma cópia em local seguro.
+
+## Painel da loja (T006)
+| Regra | Como está implementada |
+|---|---|
+| Só o dono da própria loja | `store.role:owner`; em `/painel/{slug}` o vínculo é conferido com a loja do endereço |
+| Sem reaproveitar contas | a equipe só é criada com e-mail novo |
+| Sem tomar contas | o dono só redefine senha de conta criada pela própria loja e sem outro vínculo; depois que a pessoa usa o link por e-mail, nunca mais |
+| Senha temporária | gerada pelo sistema, mostrada uma vez, troca obrigatória, sessões encerradas |
+| LGPD da equipe | aceites e data de nascimento no primeiro acesso |
+| Texto do lojista | `strip_tags` antes de gravar e escape na saída |
+| Imagens | só JPG, PNG e WebP até 2 MB, nome aleatório; sem SVG |
+| Auditoria | alterações de dados e da equipe em `audit_logs` |
+
+### Limites conhecidos
+- O CNPJ é conferido pelos dígitos, não na Receita Federal.
+- "Loja Aberta Agora" permanece até o dono mudar.
+- As imagens se perdem a cada implantação enquanto não houver volume em `storage/app/public`.

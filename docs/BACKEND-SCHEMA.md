@@ -74,3 +74,9 @@ Novos campos em `users`: `parental_consent_relationship` (`mae`, `pai`, `tutor`,
 
 ## `stores` (T005)
 Novo status `overdue` (inadimplente) e campo `status_before_suspension`.
+
+## T006
+- `stores`: `slogan`, `logo_path`, `banner_path`, `primary_color`, `zip_code`, `street`, `street_number`, `address_complement`, `district`, `city`, `state`, `support_phone`, `manual_status` (`open`, `paused` ou vazio).
+- `store_hours`: um registro por loja e dia (0 = domingo), com dois turnos. Usa `store_id` (como pedido na task) e é acessada por `$store->hours()`, fora do filtro automático de `tenant_id`.
+- `store_users`: `position` (`attendant`, `cashier`, `kitchen`) e `created_account`.
+- `users`: `must_change_password`.

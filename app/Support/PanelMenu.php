@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Enums\UserRole;
+use App\Models\Store;
 
 final class PanelMenu
 {
@@ -11,8 +12,6 @@ final class PanelMenu
         'financeiro' => 'Financeiro',
         'assinatura' => 'Assinatura',
         'mercado-pago' => 'Mercado Pago',
-        'configuracoes' => 'Configurações',
-        'dados-institucionais' => 'Dados e LGPD',
     ];
 
     public static function dev(): array
@@ -25,13 +24,18 @@ final class PanelMenu
         ];
     }
 
-    public static function for(UserRole $role): array
+    public static function for(UserRole $role, ?Store $store = null): array
     {
         if ($role === UserRole::Courier) {
             return [];
         }
 
         $links = [['label' => 'Início', 'url' => '/painel']];
+
+        if ($role === UserRole::Owner && $store !== null) {
+            $links[] = ['label' => 'Configurações', 'url' => '/painel/'.$store->slug.'/configuracoes'];
+            $links[] = ['label' => 'Equipe', 'url' => '/painel/'.$store->slug.'/equipe'];
+        }
 
         foreach ($role === UserRole::Owner ? self::OWNER_ONLY : [] as $path => $label) {
             $links[] = ['label' => $label, 'url' => '/painel/'.$path];

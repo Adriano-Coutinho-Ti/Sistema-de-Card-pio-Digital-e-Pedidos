@@ -22,6 +22,10 @@ if [ -n "$PANEL_DEV_EMAIL" ]; then
 fi
 unset PANEL_DEV_EMAIL PANEL_DEV_PASSWORD
 
+# Logos e banners das lojas. Monte um volume em storage/app/public para não perdê-los.
+mkdir -p storage/app/public
+php artisan storage:link --force
+
 chown -R www-data:www-data storage bootstrap/cache
 
 exec docker-php-entrypoint "$@"

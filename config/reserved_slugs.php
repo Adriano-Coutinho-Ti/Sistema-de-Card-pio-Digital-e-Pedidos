@@ -10,6 +10,6 @@ return [
     'entregador', 'delivery', 'api', 'webhooks', 'privacidade', 'termos', 'denuncia',
     'planos', 'assinatura', 'checkout', 'storage', 'assets', 'build', 'livewire', 'sanctum',
     // Rotas do próprio sistema, além da lista da T001
-    'loja-indisponivel', 'up', 'guia-visual', 'entrar', 'sair', 'criar-loja', 'criar-conta',
+    'loja-indisponivel', 'up', 'guia-visual', 'entrar', 'sair', 'criar-loja', 'criar-conta', 'primeiro-acesso',
     'descadastrar-marketing', 'preferencias-cookies',
 ];
